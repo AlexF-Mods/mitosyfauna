@@ -6,14 +6,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import java.util.zip.GZIPInputStream;
 import org.junit.jupiter.api.Test;
 
 /** Referencias rotas entre modelos, texturas y traducciones: se detectan aquí, no jugando. */
@@ -75,6 +79,27 @@ class ResourcesTest {
             assertTrue(Files.exists(ASSETS.resolve("particles/" + myth + "_print.json")), myth);
             assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/tags/worldgen/biome/haunted_by/" + myth + ".json")), myth);
             assertTrue(texts.containsAll(List.of("haunting." + ID + "." + myth + ".omen", "haunting." + ID + "." + myth + ".warded")), myth);
+        }
+    }
+
+    /** Una estructura con un botín o un libro que no existe se genera igual, pero vacía: hay que verlo aquí. */
+    @Test
+    void lairsUseLootAndBooksThatExist() throws IOException {
+        Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
+        for (String lair : List.of("mohan_cave", "abandoned_house")) {
+            for (String part : List.of("structure", "structure_set", "template_pool")) {
+                assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/worldgen/" + part + "/" + lair + ".json")), lair + " " + part);
+            }
+            String nbt;
+            try (InputStream in = new GZIPInputStream(Files.newInputStream(ROOT.resolve("data/" + ID + "/structure/" + lair + ".nbt")))) {
+                nbt = new String(in.readAllBytes(), StandardCharsets.ISO_8859_1);
+            }
+            List<String> loot = Pattern.compile(ID + ":chests/[a-z_]+").matcher(nbt).results().map(MatchResult::group).toList();
+            assertEquals(2, loot.size(), lair);
+            loot.forEach(table -> assertTrue(
+                    Files.exists(ROOT.resolve("data/" + ID + "/loot_table/" + table.replace(ID + ":", "") + ".json")), table));
+            List<String> pages = Pattern.compile("book\\." + ID + "\\.[a-z]+\\.(title|\\d)").matcher(nbt).results().map(MatchResult::group).toList();
+            assertTrue(pages.size() > 1 && texts.containsAll(pages), pages.toString());
         }
     }
 

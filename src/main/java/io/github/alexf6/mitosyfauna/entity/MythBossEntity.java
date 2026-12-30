@@ -48,7 +48,7 @@ public abstract class MythBossEntity extends Monster {
 
     private final ServerBossEvent bossEvent;
     private int horrorSoundCooldown = 40;
-    /** Llegó por un acecho: se va al amanecer. Los de huevo o comando se quedan. */
+    /** Llegó de noche por un acecho: se va al amanecer. Los de huevo o comando se quedan. */
     private boolean leavesAtDawn;
 
     protected MythBossEntity(
@@ -68,7 +68,7 @@ public abstract class MythBossEntity extends Monster {
 
     /** Sale a buscar al jugador que venía acechando. */
     public void hunt(Player player) {
-        this.leavesAtDawn = true;
+        this.leavesAtDawn = HauntingPlan.isNight(player.level().getOverworldClockTime());
         this.setTarget(player);
         this.playSound(myth().voice().special(), 1.6F, 1.0F);
     }

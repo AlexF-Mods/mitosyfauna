@@ -9,15 +9,18 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 /**
  * Lo que distingue a cada mito fuera de su pelea: dónde acecha, qué rastro deja y qué lo ahuyenta.
@@ -39,6 +42,7 @@ public enum Myth {
     private final Trail trail;
     private final Ward ward;
     private final TagKey<Biome> biomes;
+    private final ResourceKey<LootTable> treasure;
 
     Myth(EntityType<? extends MythBossEntity> entity, ModSounds.Voice voice, Trail trail, Ward ward) {
         this.entity = entity;
@@ -46,10 +50,16 @@ public enum Myth {
         this.trail = trail;
         this.ward = ward;
         this.biomes = TagKey.create(Registries.BIOME, MitosYFaunaMod.id("haunted_by/" + key()));
+        this.treasure = ResourceKey.create(Registries.LOOT_TABLE, MitosYFaunaMod.id("chests/" + key() + "_treasure"));
     }
 
     public static List<Myth> haunting(Holder<Biome> biome) {
         return Arrays.stream(values()).filter(myth -> biome.is(myth.biomes)).toList();
+    }
+
+    /** Dueño de un cofre sin abrir, según su botín {@code chests/<mito>_treasure}. */
+    public static Optional<Myth> guarding(ResourceKey<LootTable> loot) {
+        return Arrays.stream(values()).filter(myth -> myth.treasure.equals(loot)).findFirst();
     }
 
     public EntityType<? extends MythBossEntity> entity() {

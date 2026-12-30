@@ -38,6 +38,7 @@ public final class Hauntings {
     }
 
     public static void init() {
+        Treasures.init();
         ServerTickEvents.END_SERVER_TICK.register(Hauntings::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             ACTIVE.clear();
@@ -50,12 +51,19 @@ public final class Hauntings {
         return !ACTIVE.containsKey(player.getUUID()) && canBeHaunted(player) && start(player);
     }
 
+    /** El dueño de un tesoro viene por quien lo toca, a cualquier hora. */
+    static void awaken(ServerPlayer player, Myth myth) {
+        if (!ACTIVE.containsKey(player.getUUID()) && isPrey(player) && allowsMyths(player)) {
+            begin(player, new Haunting(myth, player.getRandom().nextFloat() * 360.0F, true));
+        }
+    }
+
     private static void tick(MinecraftServer server) {
         boolean check = server.getTickCount() % CHECK_TICKS == 0;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             Haunting haunting = ACTIVE.get(player.getUUID());
             if (haunting != null) {
-                if (!isAwakeAtNight(player) || !haunting.tick(player.level(), player)) {
+                if (!isPrey(player) || !haunting.isGuardian() && !isNight(player) || !haunting.tick(player.level(), player)) {
                     ACTIVE.remove(player.getUUID());
                 }
             } else if (check && isDue(player) && canBeHaunted(player)) {
@@ -77,17 +85,23 @@ public final class Hauntings {
 
     private static boolean canBeHaunted(ServerPlayer player) {
         ServerLevel level = player.level();
-        return isAwakeAtNight(player)
-                && level.getDifficulty() != Difficulty.PEACEFUL
+        return isPrey(player) && isNight(player) && isOnSurface(level, player.blockPosition()) && allowsMyths(player);
+    }
+
+    private static boolean allowsMyths(ServerPlayer player) {
+        ServerLevel level = player.level();
+        return level.getDifficulty() != Difficulty.PEACEFUL
                 && level.getGameRules().get(GameRules.SPAWN_MONSTERS)
-                && isOnSurface(level, player.blockPosition())
                 && level.getEntitiesOfClass(MythBossEntity.class, player.getBoundingBox().inflate(CROWDED_RANGE)).isEmpty();
     }
 
-    private static boolean isAwakeAtNight(ServerPlayer player) {
+    private static boolean isPrey(ServerPlayer player) {
         return player.isAlive() && !player.isSpectator() && !player.isSleeping() && !player.getAbilities().instabuild
-                && player.level().dimension() == Level.OVERWORLD
-                && HauntingPlan.isNight(player.level().getOverworldClockTime());
+                && player.level().dimension() == Level.OVERWORLD;
+    }
+
+    private static boolean isNight(ServerPlayer player) {
+        return HauntingPlan.isNight(player.level().getOverworldClockTime());
     }
 
     private static boolean isOnSurface(ServerLevel level, BlockPos pos) {
@@ -100,8 +114,12 @@ public final class Hauntings {
             return false;
         }
         Myth myth = myths.get(player.getRandom().nextInt(myths.size()));
-        ACTIVE.put(player.getUUID(), new Haunting(myth, player.getRandom().nextFloat() * 360.0F));
-        LAST.put(player.getUUID(), player.level().getGameTime());
+        begin(player, new Haunting(myth, player.getRandom().nextFloat() * 360.0F, false));
         return true;
+    }
+
+    private static void begin(ServerPlayer player, Haunting haunting) {
+        ACTIVE.put(player.getUUID(), haunting);
+        LAST.put(player.getUUID(), player.level().getGameTime());
     }
 }

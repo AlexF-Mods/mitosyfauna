@@ -9,9 +9,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -24,14 +27,24 @@ final class Haunting {
     private static final int MAX_STEP = 8;
     private static final int PRINTS_PER_CANDLE = 5;
     private static final double ARRIVAL_SPREAD = 60.0;
+    private static final int INDOOR_TRIES = 60;
+    private static final double INDOOR_NEAR = 3.0;
+    private static final double INDOOR_FAR = 9.0;
 
     private final Myth myth;
     private final float bearing;
+    /** Lo despertó un tesoro: no espera a la noche y aparece dentro de su guarida. */
+    private final boolean guardian;
     private int ticks;
 
-    Haunting(Myth myth, float bearing) {
+    Haunting(Myth myth, float bearing, boolean guardian) {
         this.myth = myth;
         this.bearing = bearing;
+        this.guardian = guardian;
+    }
+
+    boolean isGuardian() {
+        return guardian;
     }
 
     /** Avanza un tick. Devuelve {@code false} cuando el acecho terminó. */
@@ -96,12 +109,39 @@ final class Haunting {
     }
 
     private boolean arrive(ServerLevel level, ServerPlayer player) {
+        return guardian && arriveIndoors(level, player) || arriveOutdoors(level, player);
+    }
+
+    /** Busca un hueco a la vista del jugador y a su misma altura: el pozo de la cueva, el cuarto de al lado. */
+    private boolean arriveIndoors(ServerLevel level, ServerPlayer player) {
+        for (int i = 0; i < INDOOR_TRIES; i++) {
+            double angle = player.getRandom().nextDouble() * Math.PI * 2;
+            double distance = Mth.lerp(player.getRandom().nextDouble(), INDOOR_NEAR, INDOOR_FAR);
+            BlockPos pos = BlockPos.containing(player.getX() + Math.cos(angle) * distance,
+                    player.getY() + player.getRandom().nextInt(3) - 1, player.getZ() + Math.sin(angle) * distance);
+            Vec3 spot = Vec3.atBottomCenterOf(pos);
+            BlockState floor = level.getBlockState(pos.below());
+            boolean standable = !floor.getCollisionShape(level, pos.below()).isEmpty() || !floor.getFluidState().isEmpty();
+            if (standable && canSee(level, player, spot.add(0, 1, 0)) && appear(level, player, spot)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean canSee(ServerLevel level, ServerPlayer player, Vec3 spot) {
+        return level.clip(new ClipContext(player.getEyePosition(), spot, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                .getType() == HitResult.Type.MISS;
+    }
+
+    private boolean arriveOutdoors(ServerLevel level, ServerPlayer player) {
         double angle = Math.toRadians(bearing + (player.getRandom().nextDouble() - 0.5) * ARRIVAL_SPREAD);
         double distance = HauntingPlan.distance(HauntingPlan.OMENS);
         Vec3 spot = ground(level, player, player.getX() - Math.sin(angle) * distance, player.getZ() + Math.cos(angle) * distance);
-        if (spot == null) {
-            return false;
-        }
+        return spot != null && appear(level, player, spot);
+    }
+
+    private boolean appear(ServerLevel level, ServerPlayer player, Vec3 spot) {
         MythBossEntity entity = myth.entity().create(level, EntitySpawnReason.EVENT);
         if (entity == null) {
             return false;
