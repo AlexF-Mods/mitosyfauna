@@ -13,60 +13,168 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 /**
- * Modelo 3D de La Patasola: figura espectral selvática con brazos con garras y una sola pierna central.
+ * La Patasola: fiera de la selva sobre una sola pata que termina en raíces, con costillas al aire y brazos larguísimos.
+ * La mandíbula se abre cuando ataca.
  */
 public class PatasolaModel extends EntityModel<FolkRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(MitosYFaunaMod.id("patasola"), "main");
 
     private final ModelPart head;
+    private final ModelPart jaw;
+    private final ModelPart body;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
     private final ModelPart singleLeg;
+    private final ModelPart shin;
 
     public PatasolaModel(ModelPart root) {
         super(root);
         this.head = root.getChild("head");
+        this.jaw = root.getChild("head").getChild("jaw");
+        this.body = root.getChild("body");
         this.rightArm = root.getChild("right_arm");
         this.leftArm = root.getChild("left_arm");
         this.singleLeg = root.getChild("single_leg");
+        this.shin = root.getChild("single_leg").getChild("shin");
     }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        root.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F),
-                PartPose.offset(0.0F, 0.0F, 0.0F));
-
-        root.addOrReplaceChild("body",
+        PartDefinition singleLeg = root.addOrReplaceChild("single_leg",
                 CubeListBuilder.create()
-                        .texOffs(16, 16).addBox(-3.5F, 0.0F, -2.0F, 7.0F, 12.0F, 4.0F)
-                        .texOffs(0, 32).addBox(-4.0F, 8.0F, -2.5F, 8.0F, 5.0F, 5.0F),
-                PartPose.offset(0.0F, 0.0F, 0.0F));
+                        .texOffs(0, 0).addBox(-3.0F, 0.0F, -3.0F, 6.0F, 10.0F, 6.0F),
+                PartPose.offsetAndRotation(0.0F, 7.0F, 2.0F, -0.42F, 0.0F, 0.0F));
+        PartDefinition shin = singleLeg.addOrReplaceChild("shin",
+                CubeListBuilder.create()
+                        .texOffs(0, 16).addBox(-2.0F, -1.0F, -2.0F, 4.0F, 9.0F, 4.0F),
+                PartPose.offsetAndRotation(0.0F, 9.0F, 0.0F, 0.95F, 0.0F, 0.0F));
+        PartDefinition foot = shin.addOrReplaceChild("foot",
+                CubeListBuilder.create()
+                        .texOffs(34, 29).addBox(-2.5F, -1.0F, -2.5F, 5.0F, 3.0F, 5.0F),
+                PartPose.offsetAndRotation(0.0F, 7.0F, 0.0F, -0.53F, 0.0F, 0.0F));
+        foot.addOrReplaceChild("toe_right",
+                CubeListBuilder.create()
+                        .texOffs(54, 29).addBox(-1.0F, -1.0F, -6.0F, 2.0F, 2.0F, 6.0F),
+                PartPose.offsetAndRotation(-1.8F, 1.0F, -1.5F, 0.2F, 0.55F, 0.0F));
+        foot.addOrReplaceChild("toe_middle",
+                CubeListBuilder.create()
+                        .texOffs(54, 29).addBox(-1.0F, -1.0F, -6.0F, 2.0F, 2.0F, 6.0F),
+                PartPose.offsetAndRotation(0.0F, 1.0F, -1.5F, 0.15F, 0.0F, 0.0F));
+        foot.addOrReplaceChild("toe_left",
+                CubeListBuilder.create()
+                        .texOffs(54, 29).addBox(-1.0F, -1.0F, -6.0F, 2.0F, 2.0F, 6.0F),
+                PartPose.offsetAndRotation(1.8F, 1.0F, -1.5F, 0.2F, -0.55F, 0.0F));
+        foot.addOrReplaceChild("toe_back",
+                CubeListBuilder.create()
+                        .texOffs(96, 29).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 4.0F),
+                PartPose.offsetAndRotation(0.0F, 1.0F, 1.5F, -0.2F, 0.0F, 0.0F));
+        PartDefinition body = root.addOrReplaceChild("body",
+                CubeListBuilder.create()
+                        .texOffs(86, 16).addBox(-3.0F, -7.0F, -2.0F, 6.0F, 8.0F, 4.0F),
+                PartPose.offsetAndRotation(0.0F, 8.0F, 1.0F, 0.42F, 0.0F, 0.0F));
+        body.addOrReplaceChild("leaves",
+                CubeListBuilder.create()
+                        .texOffs(16, 16).addBox(-4.0F, 0.0F, -3.0F, 8.0F, 7.0F, 6.0F),
+                PartPose.offsetAndRotation(0.0F, -0.5F, 0.0F, -0.3F, 0.0F, 0.0F));
+        PartDefinition ribs = body.addOrReplaceChild("ribs",
+                CubeListBuilder.create()
+                        .texOffs(46, 0).addBox(-5.0F, -9.0F, -3.0F, 10.0F, 9.0F, 6.0F),
+                PartPose.offsetAndRotation(0.0F, -6.0F, 0.0F, 0.38F, 0.0F, 0.0F));
+        PartDefinition head = root.addOrReplaceChild("head",
+                CubeListBuilder.create()
+                        .texOffs(44, 16).addBox(-4.0F, -6.0F, -5.0F, 8.0F, 6.0F, 7.0F)
+                        .texOffs(70, 29).addBox(-3.0F, -3.0F, -10.0F, 6.0F, 3.0F, 5.0F),
+                PartPose.offset(0.0F, -3.0F, -8.0F));
+        head.addOrReplaceChild("jaw",
+                CubeListBuilder.create()
+                        .texOffs(0, 29).addBox(-3.0F, 0.0F, -6.5F, 6.0F, 2.0F, 7.0F),
+                PartPose.offsetAndRotation(0.0F, 0.0F, -3.0F, 0.32F, 0.0F, 0.0F));
+        head.addOrReplaceChild("mane",
+                CubeListBuilder.create()
+                        .texOffs(78, 0).addBox(-5.0F, -3.0F, -1.0F, 10.0F, 10.0F, 5.0F),
+                PartPose.offsetAndRotation(0.0F, -5.0F, 0.0F, -0.35F, 0.0F, 0.0F));
+        ribs.addOrReplaceChild("mane_back",
+                CubeListBuilder.create()
+                        .texOffs(24, 0).addBox(-4.0F, -1.0F, 0.0F, 8.0F, 13.0F, 3.0F),
+                PartPose.offsetAndRotation(0.0F, -9.0F, 2.0F, -0.25F, 0.0F, 0.0F));
+        PartDefinition rightBranch = head.addOrReplaceChild("right_branch",
+                CubeListBuilder.create()
+                        .texOffs(26, 29).addBox(-1.0F, -7.0F, -1.0F, 2.0F, 7.0F, 2.0F),
+                PartPose.offsetAndRotation(-3.0F, -6.0F, -1.0F, 0.25F, 0.0F, -0.45F));
+        rightBranch.addOrReplaceChild("right_twig",
+                CubeListBuilder.create()
+                        .texOffs(108, 29).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 5.0F, 1.0F),
+                PartPose.offsetAndRotation(0.0F, -5.0F, 0.0F, -0.4F, 0.0F, -0.7F));
+        PartDefinition rightArm = root.addOrReplaceChild("right_arm",
+                CubeListBuilder.create()
+                        .texOffs(108, 0).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 11.0F, 3.0F),
+                PartPose.offsetAndRotation(-5.5F, -3.0F, -4.0F, -0.25F, 0.0F, 0.16F));
+        PartDefinition rightForearm = rightArm.addOrReplaceChild("right_forearm",
+                CubeListBuilder.create()
+                        .texOffs(74, 16).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 10.0F, 3.0F),
+                PartPose.offsetAndRotation(0.0F, 9.0F, 0.0F, -0.6F, 0.0F, -0.1F));
+        rightForearm.addOrReplaceChild("right_claw_1",
+                CubeListBuilder.create()
+                        .texOffs(92, 29).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 6.0F, 1.0F),
+                PartPose.offsetAndRotation(-1.2F, 9.5F, -0.5F, -0.25F, 0.0F, 0.25F));
+        rightForearm.addOrReplaceChild("right_claw_2",
+                CubeListBuilder.create()
+                        .texOffs(92, 29).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 6.0F, 1.0F),
+                PartPose.offsetAndRotation(0.0F, 9.5F, -0.5F, -0.25F, 0.0F, 0.0F));
+        rightForearm.addOrReplaceChild("right_claw_3",
+                CubeListBuilder.create()
+                        .texOffs(92, 29).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 6.0F, 1.0F),
+                PartPose.offsetAndRotation(1.2F, 9.5F, -0.5F, -0.25F, 0.0F, -0.25F));
+        PartDefinition leftBranch = head.addOrReplaceChild("left_branch",
+                CubeListBuilder.create()
+                        .texOffs(26, 29).addBox(-1.0F, -7.0F, -1.0F, 2.0F, 7.0F, 2.0F),
+                PartPose.offsetAndRotation(3.0F, -6.0F, -1.0F, 0.25F, 0.0F, 0.45F));
+        leftBranch.addOrReplaceChild("left_twig",
+                CubeListBuilder.create()
+                        .texOffs(108, 29).addBox(-0.5F, -5.0F, -0.5F, 1.0F, 5.0F, 1.0F),
+                PartPose.offsetAndRotation(0.0F, -5.0F, 0.0F, -0.4F, 0.0F, 0.7F));
+        PartDefinition leftArm = root.addOrReplaceChild("left_arm",
+                CubeListBuilder.create()
+                        .texOffs(108, 0).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 11.0F, 3.0F),
+                PartPose.offsetAndRotation(5.5F, -3.0F, -4.0F, -0.25F, 0.0F, -0.16F));
+        PartDefinition leftForearm = leftArm.addOrReplaceChild("left_forearm",
+                CubeListBuilder.create()
+                        .texOffs(74, 16).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 10.0F, 3.0F),
+                PartPose.offsetAndRotation(0.0F, 9.0F, 0.0F, -0.6F, 0.0F, 0.1F));
+        leftForearm.addOrReplaceChild("left_claw_1",
+                CubeListBuilder.create()
+                        .texOffs(92, 29).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 6.0F, 1.0F),
+                PartPose.offsetAndRotation(-1.2F, 9.5F, -0.5F, -0.25F, 0.0F, 0.25F));
+        leftForearm.addOrReplaceChild("left_claw_2",
+                CubeListBuilder.create()
+                        .texOffs(92, 29).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 6.0F, 1.0F),
+                PartPose.offsetAndRotation(0.0F, 9.5F, -0.5F, -0.25F, 0.0F, 0.0F));
+        leftForearm.addOrReplaceChild("left_claw_3",
+                CubeListBuilder.create()
+                        .texOffs(92, 29).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 6.0F, 1.0F),
+                PartPose.offsetAndRotation(1.2F, 9.5F, -0.5F, -0.25F, 0.0F, -0.25F));
 
-        CubeListBuilder arm = CubeListBuilder.create().texOffs(40, 16).addBox(-1.5F, -2.0F, -1.5F, 3.0F, 13.0F, 3.0F);
-        root.addOrReplaceChild("right_arm", arm, PartPose.offset(-5.0F, 2.0F, 0.0F));
-        root.addOrReplaceChild("left_arm", arm, PartPose.offset(5.0F, 2.0F, 0.0F));
-
-        // Rasgo distintivo: una única pierna centrada para desplazarse a saltos
-        root.addOrReplaceChild("single_leg",
-                CubeListBuilder.create().texOffs(0, 16).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
-                PartPose.offset(0.0F, 12.0F, 0.0F));
-
-        return LayerDefinition.create(mesh, 64, 48);
+        return LayerDefinition.create(mesh, 128, 128);
     }
 
+    /** Suma el movimiento a la pose inicial, que {@code super} restaura en cada fotograma. */
     @Override
     public void setupAnim(FolkRenderState state) {
         super.setupAnim(state);
-        this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
-        this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
+        this.head.xRot += state.xRot * Mth.DEG_TO_RAD;
+        this.head.yRot += state.yRot * Mth.DEG_TO_RAD;
 
-        float hop = Mth.sin(state.walkAnimationPos * 0.9F) * 0.8F * state.walkAnimationSpeed;
-        this.singleLeg.xRot = hop;
-        this.rightArm.xRot = -1.1F + hop * 0.4F;
-        this.leftArm.xRot = -1.1F - hop * 0.4F;
+        float hop = Mth.sin(state.walkAnimationPos * 0.9F) * state.walkAnimationSpeed;
+        float breath = Mth.sin(state.ageInTicks * 0.1F);
+        this.singleLeg.xRot += hop * 0.45F;
+        this.shin.xRot -= hop * 0.35F;
+        this.body.xRot += breath * 0.02F;
+        float reach = state.angry ? -0.9F : 0.0F;
+        this.rightArm.xRot += reach + hop * 0.5F + breath * 0.04F;
+        this.leftArm.xRot += reach - hop * 0.5F - breath * 0.04F;
+        this.jaw.xRot += state.angry ? 0.35F + breath * 0.1F : breath * 0.04F;
     }
 }

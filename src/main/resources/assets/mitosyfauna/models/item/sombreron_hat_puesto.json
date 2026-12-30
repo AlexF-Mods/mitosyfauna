@@ -1,0 +1,144 @@
+{
+  "textures": {
+    "hat": "mitosyfauna:item/sombreron_hat_puesto",
+    "particle": "mitosyfauna:item/sombreron_hat"
+  },
+  "elements": [
+    {
+      "from": [
+        -6.4,
+        12.16,
+        -6.4
+      ],
+      "to": [
+        22.4,
+        13.76,
+        22.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            5.0,
+            4.5,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5.0,
+            4.5,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            5.0,
+            4.5,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            4.5,
+            5.25
+          ],
+          "texture": "#hat"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            4.5,
+            4.5
+          ],
+          "texture": "#hat"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            9.5,
+            4.5
+          ],
+          "texture": "#hat"
+        }
+      }
+    },
+    {
+      "from": [
+        0.48,
+        13.76,
+        0.48
+      ],
+      "to": [
+        15.52,
+        21.36,
+        15.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.25
+          ],
+          "texture": "#hat"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.25
+          ],
+          "texture": "#hat"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.25
+          ],
+          "texture": "#hat"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            6.0,
+            2.25,
+            7.25
+          ],
+          "texture": "#hat"
+        },
+        "up": {
+          "uv": [
+            10.0,
+            0.0,
+            12.25,
+            2.25
+          ],
+          "texture": "#hat"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            0.0,
+            9.5,
+            4.5
+          ],
+          "texture": "#hat"
+        }
+      }
+    }
+  ]
+}

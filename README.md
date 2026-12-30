@@ -9,7 +9,7 @@ Cada mito cuenta con barra de jefe opcional por proximidad (configurable en `con
 - **El Mohán (`mohan`)**: Acecha ríos y pantanos de noche. Lanza chorros de agua y puede arrebatar temporalmente un ítem de tu mano (muestra un fardo robado visible y lo devuelve intacto al caer). Suelta el **Amuleto del Mohán**.
 - **La Patasola (`patasola`)**: Acechadora de bosques densos (aparece también bajo copas de árboles oscuros) que salta sobre una sola pierna y emite sonidos direccionales detrás de ti para desorientarte antes de atacar. Suelta la **Garra de la Patasola**.
 - **La Llorona (`llorona`)**: Espectro nocturno de riberas y bosques oscuros (aparece también bajo el dosel del bosque) con llantos direccionales lejanos y ondas de lamento que aplican Oscuridad y Lentitud. Suelta la **Lágrima de la Llorona**.
-- **El Sombrerón (`sombreron`)**: Figura alta estilo Enderman que merodea caminos nocturnos, persigue a quienes viajan en montura o lo miran fijamente, se teletransporta a tu espalda y encabrita o desmonta caballos cercanos. Suelta el **Sombrero del Sombrerón**.
+- **El Sombrerón (`sombreron`)**: Fantasma de un viejo arriero, con cara de calavera, poncho de rayas, farol y velas en el sombrero, que merodea caminos nocturnos, persigue a quienes viajan en montura o lo miran fijamente, se teletransporta a tu espalda y encabrita o desmonta caballos cercanos. Suelta el **Sombrero del Sombrerón**.
 
 ## Fauna y comercio
 

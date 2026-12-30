@@ -182,8 +182,8 @@ public class SombreronEntity extends MythBossEntity {
             if (isPassableSpace(level, candidate)) {
                 level.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 1.2, getZ(), 18, 0.4, 0.9, 0.4, 0.04);
                 this.teleportTo(candidate.getX() + 0.5, candidate.getY(), candidate.getZ() + 0.5);
-                this.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 0.8F);
-                level.sendParticles(ParticleTypes.PORTAL, getX(), getY() + 1.2, getZ(), 24, 0.4, 0.9, 0.4, 0.08);
+                this.playSound(SoundEvents.CANDLE_EXTINGUISH, 1.0F, 0.6F);
+                level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1.2, getZ(), 24, 0.4, 0.9, 0.4, 0.08);
                 return;
             }
         }
@@ -199,16 +199,16 @@ public class SombreronEntity extends MythBossEntity {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return isAngry() ? SoundEvents.ENDERMAN_SCREAM : SoundEvents.ENDERMAN_AMBIENT;
+        return isAngry() ? SoundEvents.WITCH_CELEBRATE : SoundEvents.SKELETON_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ENDERMAN_HURT;
+        return SoundEvents.SKELETON_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ENDERMAN_DEATH;
+        return SoundEvents.SKELETON_DEATH;
     }
 }

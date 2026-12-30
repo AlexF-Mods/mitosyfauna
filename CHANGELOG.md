@@ -4,8 +4,11 @@
 ### Cambiado
 - El mod queda solo con los mitos y sus reliquias. La fauna pasa a `faunacriolla`; los pesos, comerciantes y prendas, a `comerciocriollo`; las frutas y el café, a `gastronomia`. Con esos mods instalados, los mundos existentes conservan todo.
 - Los mitos sueltan pesos solo si `comerciocriollo` está instalado.
+- Los cuatro mitos tienen modelos, texturas y huevos nuevos, hechos desde cero, con pose de ataque y partes que brillan de noche: Llorona flotante con chal vacío, Mohán de roca y musgo, Patasola con raíces y mandíbula, y Sombrerón arriero con farol y velas.
+- El Sombrerón ya no usa sonidos ni partículas de Enderman.
 - `chiguiroAuraRadius`, `pesosPerEmerald` y `enableGastronomiaIntegration` se mudaron con su contenido. Sus valores se conservan en este archivo para que los otros mods los lean.
 ### Corregido
+- El sombrero del Sombrerón se ve como un sombrero con ala; antes tapaba la cara de quien lo llevaba.
 - Tablas de botín en el formato de 26.3: cantidades y probabilidades se ignoraban en silencio.
 
 ## [1.0.0] - 2026-11-13

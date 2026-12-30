@@ -19,8 +19,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
-import net.minecraft.world.item.equipment.EquipmentAsset;
-import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.item.equipment.Equippable;
 
 import java.util.List;
@@ -30,8 +28,6 @@ import java.util.stream.Stream;
 /** Registro de las reliquias de los mitos y sus huevos generadores. */
 public final class ModItems {
 
-    private static final ResourceKey<EquipmentAsset> SOMBRERON_HAT_ASSET =
-            ResourceKey.create(EquipmentAssets.ROOT_ID, MitosYFaunaMod.id("sombreron_hat"));
 
     // Reliquias de los mitos nocturnos
     public static final Item MOHAN_AMULET = register("mohan_amulet",
@@ -43,7 +39,7 @@ public final class ModItems {
 
     // Reliquia equipable
     public static final Item SOMBRERON_HAT = registerEquippable(
-            "sombreron_hat", EquipmentSlot.HEAD, SOMBRERON_HAT_ASSET, 280);
+            "sombreron_hat", EquipmentSlot.HEAD, 280);
 
     // Huevos generadores
     public static final Item MOHAN_SPAWN_EGG = registerSpawnEgg("mohan_spawn_egg", ModEntities.MOHAN);
@@ -77,10 +73,10 @@ public final class ModItems {
     private ModItems() {
     }
 
+    /** Sin textura de armadura: vanilla dibuja en la cabeza el modelo del propio ítem. */
     private static Item registerEquippable(
             String name,
             EquipmentSlot slot,
-            ResourceKey<EquipmentAsset> assetKey,
             int durability
     ) {
         return register(name, props -> new FolkLoreItem(
@@ -90,7 +86,6 @@ public final class ModItems {
                                 DataComponents.EQUIPPABLE,
                                 Equippable.builder(slot)
                                         .setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
-                                        .setAsset(assetKey)
                                         .build()
                         ),
                 "item.mitosyfauna." + name + ".desc"
