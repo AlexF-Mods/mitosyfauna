@@ -1,5 +1,6 @@
 package io.github.alexf6.mitosyfauna.item;
 
+import io.github.alexf6.mitosyfauna.logic.HauntingPlan;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,8 +33,7 @@ public final class ModPlayerEffects {
             return;
         }
         Level level = player.level();
-        long dayTime = Math.floorMod(level.getOverworldClockTime(), 24000L);
-        boolean isNight = dayTime >= 13000L && dayTime < 23500L;
+        boolean isNight = HauntingPlan.isNight(level.getOverworldClockTime());
 
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         if (head.is(ModItems.SOMBRERON_HAT) && isNight) {

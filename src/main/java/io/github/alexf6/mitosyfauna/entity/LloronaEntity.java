@@ -1,12 +1,10 @@
 package io.github.alexf6.mitosyfauna.entity;
 
 import io.github.alexf6.mitosyfauna.MitosYFaunaConfig;
+import io.github.alexf6.mitosyfauna.haunt.Myth;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -51,6 +49,11 @@ public class LloronaEntity extends MythBossEntity {
     }
 
     @Override
+    protected Myth myth() {
+        return Myth.LLORONA;
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
@@ -59,7 +62,8 @@ public class LloronaEntity extends MythBossEntity {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this, Player.class, 10, true, false, this::canPreyOn));
     }
 
     @Override
@@ -73,8 +77,7 @@ public class LloronaEntity extends MythBossEntity {
         if (target instanceof Player player && target.isAlive()) {
             double distSq = this.distanceToSqr(player);
             if (distSq > 20.0 && distSq < 625.0) {
-                SoundEvent crySound = this.random.nextBoolean() ? SoundEvents.GHAST_WARN : SoundEvents.ALLAY_HURT;
-                tryPlayDirectionalLure(level, player, crySound, 1.0F, 0.55F + this.random.nextFloat() * 0.15F, 70);
+                        tryPlayDirectionalLure(level, player, myth().voice().omen(), 1.0F, 0.95F + this.random.nextFloat() * 0.1F, 90);
             }
 
             if (distSq <= 64.0 && wailBurstCooldown <= 0) {
@@ -85,7 +88,7 @@ public class LloronaEntity extends MythBossEntity {
     }
 
     private void unleashWailWave(ServerLevel level) {
-        this.playSound(SoundEvents.GHAST_SCREAM, 1.1F, 0.65F);
+        this.playSound(myth().voice().special(), 1.4F, 1.0F);
         level.sendParticles(ParticleTypes.SOUL, getX(), getEyeY(), getZ(), 22, 1.8, 0.8, 1.8, 0.04);
         for (Player nearby : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(7.5), Player::isAlive)) {
             if (!nearby.getAbilities().instabuild) {
@@ -93,20 +96,5 @@ public class LloronaEntity extends MythBossEntity {
                 nearby.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0));
             }
         }
-    }
-
-    @Override
-    protected SoundEvent getAmbientSound() {
-        return SoundEvents.GHAST_AMBIENT;
-    }
-
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.ALLAY_HURT;
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.GHAST_DEATH;
     }
 }

@@ -1,11 +1,9 @@
 package io.github.alexf6.mitosyfauna.entity;
 
 import io.github.alexf6.mitosyfauna.MitosYFaunaConfig;
+import io.github.alexf6.mitosyfauna.haunt.Myth;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -47,6 +45,11 @@ public class PatasolaEntity extends MythBossEntity {
     }
 
     @Override
+    protected Myth myth() {
+        return Myth.PATASOLA;
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25, true));
@@ -55,7 +58,8 @@ public class PatasolaEntity extends MythBossEntity {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this, Player.class, 10, true, false, this::canPreyOn));
     }
 
     @Override
@@ -69,8 +73,7 @@ public class PatasolaEntity extends MythBossEntity {
         if (target instanceof Player player && target.isAlive()) {
             double distSq = this.distanceToSqr(player);
             if (distSq > 25.0 && distSq < 576.0) {
-                SoundEvent lureSound = this.random.nextBoolean() ? SoundEvents.FOX_SCREECH : SoundEvents.BAMBOO_BREAK;
-                tryPlayDirectionalLure(level, player, lureSound, 0.95F, 0.72F + this.random.nextFloat() * 0.2F, 65);
+                tryPlayDirectionalLure(level, player, myth().voice().omen(), 1.0F, 0.95F + this.random.nextFloat() * 0.1F, 90);
             }
 
             if (this.onGround() && hopCooldownTicks <= 0 && distSq > 4.0 && distSq < 256.0) {
@@ -80,22 +83,8 @@ public class PatasolaEntity extends MythBossEntity {
                 this.setDeltaMovement((dx / len) * 0.42, 0.36, (dz / len) * 0.42);
                 this.needsSync = true;
                 hopCooldownTicks = 22;
+                this.playSound(myth().voice().special(), 0.8F, 0.9F + this.random.nextFloat() * 0.2F);
             }
         }
-    }
-
-    @Override
-    protected SoundEvent getAmbientSound() {
-        return SoundEvents.WITCH_AMBIENT;
-    }
-
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.FOX_HURT;
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.WITCH_DEATH;
     }
 }

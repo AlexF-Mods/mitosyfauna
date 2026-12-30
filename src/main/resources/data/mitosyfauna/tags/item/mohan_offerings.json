@@ -1,0 +1,13 @@
+{
+  "values": [
+    "mitosyfauna:tobacco",
+    {
+      "id": "gastronomia:aguardiente",
+      "required": false
+    },
+    {
+      "id": "gastronomia:chirrinchi",
+      "required": false
+    }
+  ]
+}

@@ -24,7 +24,9 @@ public record MitosYFaunaConfig(
         double patasolaMaxHp,
         double lloronaMaxHp,
         double sombreronMaxHp,
-        double directionalSoundRadius
+        double directionalSoundRadius,
+        double hauntingChance,
+        double minutesBetweenHauntings
 ) {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = MitosYFaunaMod.MOD_ID + ".json";
@@ -35,6 +37,8 @@ public record MitosYFaunaConfig(
         lloronaMaxHp = clamp(lloronaMaxHp, 20.0, 500.0);
         sombreronMaxHp = clamp(sombreronMaxHp, 20.0, 500.0);
         directionalSoundRadius = clamp(directionalSoundRadius, 4.0, 32.0);
+        hauntingChance = clamp(hauntingChance, 0.0, 1.0);
+        minutesBetweenHauntings = clamp(minutesBetweenHauntings, 1.0, 1440.0);
     }
 
     public static MitosYFaunaConfig defaults() {
@@ -47,7 +51,9 @@ public record MitosYFaunaConfig(
                 60.0,
                 65.0,
                 80.0,
-                14.0
+                14.0,
+                0.1,
+                15.0
         );
     }
 
@@ -128,6 +134,8 @@ public record MitosYFaunaConfig(
         Double lloronaMaxHp;
         Double sombreronMaxHp;
         Double directionalSoundRadius;
+        Double hauntingChance;
+        Double minutesBetweenHauntings;
 
         MitosYFaunaConfig toConfig(MitosYFaunaConfig d) {
             return new MitosYFaunaConfig(
@@ -139,7 +147,9 @@ public record MitosYFaunaConfig(
                     patasolaMaxHp != null ? patasolaMaxHp : d.patasolaMaxHp,
                     lloronaMaxHp != null ? lloronaMaxHp : d.lloronaMaxHp,
                     sombreronMaxHp != null ? sombreronMaxHp : d.sombreronMaxHp,
-                    directionalSoundRadius != null ? directionalSoundRadius : d.directionalSoundRadius
+                    directionalSoundRadius != null ? directionalSoundRadius : d.directionalSoundRadius,
+                    hauntingChance != null ? hauntingChance : d.hauntingChance,
+                    minutesBetweenHauntings != null ? minutesBetweenHauntings : d.minutesBetweenHauntings
             );
         }
     }

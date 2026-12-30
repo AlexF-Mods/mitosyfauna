@@ -1,6 +1,7 @@
 package io.github.alexf6.mitosyfauna.entity;
 
 import io.github.alexf6.mitosyfauna.MitosYFaunaConfig;
+import io.github.alexf6.mitosyfauna.haunt.Myth;
 import io.github.alexf6.mitosyfauna.item.ModItems;
 import io.github.alexf6.mitosyfauna.logic.HorrorAiLogic;
 import io.github.alexf6.mitosyfauna.logic.HorrorAiLogic.Vec3d;
@@ -10,10 +11,8 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -34,7 +33,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * El Sombrerón: figura oscura estilo Enderman que merodea por caminos solitarios de noche.
+ * El Sombrerón: fantasma de un viejo arriero que merodea por caminos solitarios de noche.
  * Persigue ferozmente a jugadores que viajan a caballo o en otra montura, y a quienes lo miran fijamente.
  */
 public class SombreronEntity extends MythBossEntity {
@@ -77,6 +76,11 @@ public class SombreronEntity extends MythBossEntity {
     }
 
     @Override
+    protected Myth myth() {
+        return Myth.SOMBRERON;
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.35, true));
@@ -96,7 +100,7 @@ public class SombreronEntity extends MythBossEntity {
     }
 
     private boolean shouldAggroOnPlayer(LivingEntity candidate, ServerLevel level) {
-        if (!(candidate instanceof Player player) || player.getAbilities().instabuild) {
+        if (!(candidate instanceof Player player) || player.getAbilities().instabuild || !canPreyOn(candidate, level)) {
             return false;
         }
         Vec3 eyePos = player.getEyePosition();
@@ -107,13 +111,11 @@ public class SombreronEntity extends MythBossEntity {
                 new Vec3d(getX(), getEyeY(), getZ()),
                 0.96
         );
-        boolean wearingHat = player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.SOMBRERON_HAT);
         return HorrorAiLogic.shouldSombreronAggro(
                 player.isPassenger(),
                 looking,
                 this.distanceToSqr(player),
-                576.0,
-                wearingHat
+                576.0
         );
     }
 
@@ -195,20 +197,5 @@ public class SombreronEntity extends MythBossEntity {
                 && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
                 && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
                 && level.getBlockState(pos.above(2)).getCollisionShape(level, pos.above(2)).isEmpty();
-    }
-
-    @Override
-    protected SoundEvent getAmbientSound() {
-        return isAngry() ? SoundEvents.WITCH_CELEBRATE : SoundEvents.SKELETON_AMBIENT;
-    }
-
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.SKELETON_HURT;
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.SKELETON_DEATH;
     }
 }

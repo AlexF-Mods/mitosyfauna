@@ -42,10 +42,10 @@ class HorrorAiLogicTest {
     @Test
     void sombreronAggroPrioritizesRidersAndEyeContactWhileRespectingCalmHat() {
         double maxSq = 24.0 * 24.0;
-        assertTrue(HorrorAiLogic.shouldSombreronAggro(true, false, 100.0, maxSq, false));
-        assertFalse(HorrorAiLogic.shouldSombreronAggro(true, false, 100.0, maxSq, true));
-        assertTrue(HorrorAiLogic.shouldSombreronAggro(false, true, 100.0, maxSq, true));
-        assertFalse(HorrorAiLogic.shouldSombreronAggro(true, true, maxSq + 50.0, maxSq, false));
+        assertTrue(HorrorAiLogic.shouldSombreronAggro(true, false, 100.0, maxSq));
+        assertTrue(HorrorAiLogic.shouldSombreronAggro(false, true, 100.0, maxSq));
+        assertFalse(HorrorAiLogic.shouldSombreronAggro(false, false, 100.0, maxSq));
+        assertFalse(HorrorAiLogic.shouldSombreronAggro(true, true, maxSq + 50.0, maxSq));
     }
 
     @Test

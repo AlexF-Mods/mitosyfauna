@@ -7,7 +7,12 @@ import io.github.alexf6.mitosyfauna.client.model.SombreronModel;
 import io.github.alexf6.mitosyfauna.client.renderer.FolkMobRenderer;
 import io.github.alexf6.mitosyfauna.client.renderer.WaterJetRenderer;
 import io.github.alexf6.mitosyfauna.entity.ModEntities;
+import io.github.alexf6.mitosyfauna.ModParticles;
+import io.github.alexf6.mitosyfauna.client.particle.PrintParticle;
+import io.github.alexf6.mitosyfauna.client.particle.RoadCandleParticle;
+import io.github.alexf6.mitosyfauna.haunt.Myth;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 
@@ -23,6 +28,12 @@ public class MitosYFaunaClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(LloronaModel.LAYER, LloronaModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(SombreronModel.LAYER, SombreronModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(WaterJetRenderer.LAYER, WaterJetRenderer::createLayer);
+
+        ParticleProviderRegistry particles = ParticleProviderRegistry.getInstance();
+        for (Myth myth : Myth.values()) {
+            particles.register(myth.trail().print(), PrintParticle::provider);
+        }
+        particles.register(ModParticles.ROAD_CANDLE, RoadCandleParticle::provider);
 
         EntityRendererRegistry.register(ModEntities.MOHAN, ctx -> new FolkMobRenderer<>(
                 ctx, new MohanModel(ctx.bakeLayer(MohanModel.LAYER)), 0.75F, "mohan",

@@ -1,6 +1,7 @@
 package io.github.alexf6.mitosyfauna.entity;
 
 import io.github.alexf6.mitosyfauna.MitosYFaunaConfig;
+import io.github.alexf6.mitosyfauna.haunt.Myth;
 import io.github.alexf6.mitosyfauna.item.ModItems;
 import io.github.alexf6.mitosyfauna.logic.HorrorAiLogic;
 import net.minecraft.core.particles.ParticleTypes;
@@ -8,7 +9,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
@@ -77,6 +77,11 @@ public class MohanEntity extends MythBossEntity {
     }
 
     @Override
+    protected Myth myth() {
+        return Myth.MOHAN;
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
@@ -85,7 +90,8 @@ public class MohanEntity extends MythBossEntity {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this, Player.class, 10, true, false, this::canPreyOn));
     }
 
     @Override
@@ -117,7 +123,7 @@ public class MohanEntity extends MythBossEntity {
         double horiz = Math.hypot(dx, dz);
         jet.shoot(dx, dy + horiz * 0.12, dz, 1.35F, 2.5F);
         level.addFreshEntity(jet);
-        this.playSound(SoundEvents.PLAYER_SPLASH, 1.0F, 0.9F);
+        this.playSound(myth().voice().special(), 1.0F, 1.0F);
     }
 
     @Override
@@ -167,8 +173,18 @@ public class MohanEntity extends MythBossEntity {
     }
 
     @Override
+    protected void depart(ServerLevel level) {
+        dropStolenItem(level);
+        super.depart(level);
+    }
+
+    @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        dropStolenItem(level);
+    }
+
+    private void dropStolenItem(ServerLevel level) {
         if (!stolenStack.isEmpty()) {
             this.spawnAtLocation(level, stolenStack);
             stolenStack = ItemStack.EMPTY;
@@ -196,20 +212,5 @@ public class MohanEntity extends MythBossEntity {
             this.setPersistenceRequired();
         }
         syncStolenState();
-    }
-
-    @Override
-    protected SoundEvent getAmbientSound() {
-        return SoundEvents.DROWNED_AMBIENT;
-    }
-
-    @Override
-    protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.DROWNED_HURT;
-    }
-
-    @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.DROWNED_DEATH;
     }
 }

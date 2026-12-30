@@ -72,16 +72,9 @@ public final class HorrorAiLogic {
             boolean isMounted,
             boolean isLookingAtSombreron,
             double distanceSq,
-            double maxRangeSq,
-            boolean wearingCalmHat
+            double maxRangeSq
     ) {
-        if (distanceSq > maxRangeSq) {
-            return false;
-        }
-        if (isLookingAtSombreron) {
-            return true;
-        }
-        return isMounted && !wearingCalmHat;
+        return distanceSq <= maxRangeSq && (isLookingAtSombreron || isMounted);
     }
 
     /**

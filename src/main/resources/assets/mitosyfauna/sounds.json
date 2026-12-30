@@ -1,0 +1,158 @@
+{
+  "entity.mohan.ambient": {
+    "subtitle": "subtitles.mitosyfauna.mohan.ambient",
+    "sounds": [
+      "mitosyfauna:entity/mohan/ambient1",
+      "mitosyfauna:entity/mohan/ambient2"
+    ]
+  },
+  "entity.mohan.omen": {
+    "subtitle": "subtitles.mitosyfauna.mohan.omen",
+    "sounds": [
+      "mitosyfauna:entity/mohan/omen1",
+      "mitosyfauna:entity/mohan/omen2"
+    ]
+  },
+  "entity.mohan.hurt": {
+    "subtitle": "subtitles.mitosyfauna.mohan.hurt",
+    "sounds": [
+      "mitosyfauna:entity/mohan/hurt1",
+      "mitosyfauna:entity/mohan/hurt2"
+    ]
+  },
+  "entity.mohan.special": {
+    "subtitle": "subtitles.mitosyfauna.mohan.special",
+    "sounds": [
+      "mitosyfauna:entity/mohan/special"
+    ]
+  },
+  "entity.mohan.death": {
+    "subtitle": "subtitles.mitosyfauna.mohan.death",
+    "sounds": [
+      "mitosyfauna:entity/mohan/death"
+    ]
+  },
+  "entity.mohan.leave": {
+    "subtitle": "subtitles.mitosyfauna.mohan.leave",
+    "sounds": [
+      "mitosyfauna:entity/mohan/leave"
+    ]
+  },
+  "entity.patasola.ambient": {
+    "subtitle": "subtitles.mitosyfauna.patasola.ambient",
+    "sounds": [
+      "mitosyfauna:entity/patasola/ambient1",
+      "mitosyfauna:entity/patasola/ambient2"
+    ]
+  },
+  "entity.patasola.omen": {
+    "subtitle": "subtitles.mitosyfauna.patasola.omen",
+    "sounds": [
+      "mitosyfauna:entity/patasola/omen1",
+      "mitosyfauna:entity/patasola/omen2"
+    ]
+  },
+  "entity.patasola.hurt": {
+    "subtitle": "subtitles.mitosyfauna.patasola.hurt",
+    "sounds": [
+      "mitosyfauna:entity/patasola/hurt1",
+      "mitosyfauna:entity/patasola/hurt2"
+    ]
+  },
+  "entity.patasola.special": {
+    "subtitle": "subtitles.mitosyfauna.patasola.special",
+    "sounds": [
+      "mitosyfauna:entity/patasola/special"
+    ]
+  },
+  "entity.patasola.death": {
+    "subtitle": "subtitles.mitosyfauna.patasola.death",
+    "sounds": [
+      "mitosyfauna:entity/patasola/death"
+    ]
+  },
+  "entity.patasola.leave": {
+    "subtitle": "subtitles.mitosyfauna.patasola.leave",
+    "sounds": [
+      "mitosyfauna:entity/patasola/leave"
+    ]
+  },
+  "entity.llorona.ambient": {
+    "subtitle": "subtitles.mitosyfauna.llorona.ambient",
+    "sounds": [
+      "mitosyfauna:entity/llorona/ambient1",
+      "mitosyfauna:entity/llorona/ambient2"
+    ]
+  },
+  "entity.llorona.omen": {
+    "subtitle": "subtitles.mitosyfauna.llorona.omen",
+    "sounds": [
+      "mitosyfauna:entity/llorona/omen1",
+      "mitosyfauna:entity/llorona/omen2"
+    ]
+  },
+  "entity.llorona.hurt": {
+    "subtitle": "subtitles.mitosyfauna.llorona.hurt",
+    "sounds": [
+      "mitosyfauna:entity/llorona/hurt1",
+      "mitosyfauna:entity/llorona/hurt2"
+    ]
+  },
+  "entity.llorona.special": {
+    "subtitle": "subtitles.mitosyfauna.llorona.special",
+    "sounds": [
+      "mitosyfauna:entity/llorona/special"
+    ]
+  },
+  "entity.llorona.death": {
+    "subtitle": "subtitles.mitosyfauna.llorona.death",
+    "sounds": [
+      "mitosyfauna:entity/llorona/death"
+    ]
+  },
+  "entity.llorona.leave": {
+    "subtitle": "subtitles.mitosyfauna.llorona.leave",
+    "sounds": [
+      "mitosyfauna:entity/llorona/leave"
+    ]
+  },
+  "entity.sombreron.ambient": {
+    "subtitle": "subtitles.mitosyfauna.sombreron.ambient",
+    "sounds": [
+      "mitosyfauna:entity/sombreron/ambient1",
+      "mitosyfauna:entity/sombreron/ambient2"
+    ]
+  },
+  "entity.sombreron.omen": {
+    "subtitle": "subtitles.mitosyfauna.sombreron.omen",
+    "sounds": [
+      "mitosyfauna:entity/sombreron/omen1",
+      "mitosyfauna:entity/sombreron/omen2"
+    ]
+  },
+  "entity.sombreron.hurt": {
+    "subtitle": "subtitles.mitosyfauna.sombreron.hurt",
+    "sounds": [
+      "mitosyfauna:entity/sombreron/hurt1",
+      "mitosyfauna:entity/sombreron/hurt2"
+    ]
+  },
+  "entity.sombreron.special": {
+    "subtitle": "subtitles.mitosyfauna.sombreron.special",
+    "sounds": [
+      "mitosyfauna:entity/sombreron/special"
+    ]
+  },
+  "entity.sombreron.death": {
+    "subtitle": "subtitles.mitosyfauna.sombreron.death",
+    "sounds": [
+      "mitosyfauna:entity/sombreron/death"
+    ]
+  },
+  "entity.sombreron.leave": {
+    "subtitle": "subtitles.mitosyfauna.sombreron.leave",
+    "sounds": [
+      "mitosyfauna:entity/sombreron/leave"
+    ]
+  }
+}

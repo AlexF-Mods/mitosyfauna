@@ -1,7 +1,10 @@
 package io.github.alexf6.mitosyfauna.item;
 
+import io.github.alexf6.mitosyfauna.haunt.Hauntings;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -76,6 +79,19 @@ public final class ItemAbilities {
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.ALLAY_ITEM_TAKEN, SoundSource.PLAYERS, 1.0F, 0.85F);
             player.getCooldowns().addCooldown(stack, 300);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Llama a uno de los mitos del lugar; solo se gasta si alguno responde. */
+    public static InteractionResult useSoulCandle(Level level, Player player, InteractionHand hand) {
+        if (player instanceof ServerPlayer caller) {
+            if (!Hauntings.call(caller)) {
+                player.sendOverlayMessage(Component.translatable("haunting.mitosyfauna.no_answer"));
+                return InteractionResult.FAIL;
+            }
+            player.getItemInHand(hand).consume(1, player);
+            level.playSound(null, player.blockPosition(), SoundEvents.CANDLE_EXTINGUISH, SoundSource.PLAYERS, 1.0F, 0.7F);
         }
         return InteractionResult.SUCCESS;
     }

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "mitosyfauna:sombreron_hat",
+    "minecraft:leather_helmet",
+    {
+      "id": "comerciocriollo:sombrero_vueltiao",
+      "required": false
+    }
+  ]
+}

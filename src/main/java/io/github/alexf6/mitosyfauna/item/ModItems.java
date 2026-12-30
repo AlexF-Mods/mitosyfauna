@@ -37,6 +37,12 @@ public final class ModItems {
     public static final Item LLORONA_TEAR = register("llorona_tear",
             p -> new FolkLoreItem(p.stacksTo(1), "item.mitosyfauna.llorona_tear.desc", ItemAbilities::useLloronaTear));
 
+    // Para tratar con los mitos
+    public static final Item TOBACCO = register("tobacco",
+            p -> new FolkLoreItem(p, "item.mitosyfauna.tobacco.desc"));
+    public static final Item SOUL_CANDLE = register("soul_candle",
+            p -> new FolkLoreItem(p.stacksTo(16), "item.mitosyfauna.soul_candle.desc", ItemAbilities::useSoulCandle));
+
     // Reliquia equipable
     public static final Item SOMBRERON_HAT = registerEquippable(
             "sombreron_hat", EquipmentSlot.HEAD, 280);
@@ -55,7 +61,9 @@ public final class ModItems {
     private static final List<Item> MATERIAL_ITEMS = List.of(
             MOHAN_AMULET,
             PATASOLA_CLAW,
-            LLORONA_TEAR
+            LLORONA_TEAR,
+            TOBACCO,
+            SOUL_CANDLE
     );
     private static final List<Item> GEAR_ITEMS = List.of(
             SOMBRERON_HAT

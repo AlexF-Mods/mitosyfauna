@@ -3,6 +3,7 @@ package io.github.alexf6.mitosyfauna;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -19,6 +20,7 @@ import org.junit.jupiter.api.Test;
 class ResourcesTest {
 
     private static final String ID = "mitosyfauna";
+    private static final List<String> MYTHS = List.of("mohan", "patasola", "llorona", "sombreron");
     private static final Path ROOT = Path.of("src/main/resources");
     private static final Path ASSETS = ROOT.resolve("assets/" + ID);
     private static final Pattern REFERENCE = Pattern.compile("\"" + ID + ":((?:block|item)/[a-z0-9_/]+)\"");
@@ -49,6 +51,30 @@ class ResourcesTest {
         for (Path file : jsonFiles(ASSETS.resolve("items"))) {
             String name = file.getFileName().toString().replace(".json", "");
             assertTrue(base.contains("item." + ID + "." + name) || base.contains("block." + ID + "." + name), name);
+        }
+    }
+
+    @Test
+    void everySoundHasItsFileAndSubtitle() throws IOException {
+        Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
+        JsonObject sounds = JsonParser.parseString(Files.readString(ASSETS.resolve("sounds.json"))).getAsJsonObject();
+        for (String myth : MYTHS) {
+            for (String voice : List.of("ambient", "hurt", "death", "omen", "special", "leave")) {
+                JsonObject sound = sounds.getAsJsonObject("entity." + myth + "." + voice);
+                assertTrue(texts.contains(sound.get("subtitle").getAsString()), myth + " " + voice);
+                sound.getAsJsonArray("sounds").forEach(file -> assertTrue(
+                        Files.exists(ASSETS.resolve("sounds/" + file.getAsString().replace(ID + ":", "") + ".ogg")), file.toString()));
+            }
+        }
+    }
+
+    @Test
+    void everyMythHasItsTrailBiomesAndMessages() throws IOException {
+        Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
+        for (String myth : MYTHS) {
+            assertTrue(Files.exists(ASSETS.resolve("particles/" + myth + "_print.json")), myth);
+            assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/tags/worldgen/biome/haunted_by/" + myth + ".json")), myth);
+            assertTrue(texts.containsAll(List.of("haunting." + ID + "." + myth + ".omen", "haunting." + ID + "." + myth + ".warded")), myth);
         }
     }
 

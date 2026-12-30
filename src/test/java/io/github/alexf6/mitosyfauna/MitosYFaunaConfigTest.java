@@ -30,7 +30,8 @@ class MitosYFaunaConfigTest {
         MitosYFaunaConfig clean = new MitosYFaunaConfig(
                 false, true, false, true,
                 Double.NaN, 1000.0, -5.0, Double.POSITIVE_INFINITY,
-                99.0
+                99.0,
+                7.0, 0.0
         );
         assertFalse(clean.enableMythBossBars());
         assertEquals(20.0, clean.mohanMaxHp());
@@ -38,6 +39,8 @@ class MitosYFaunaConfigTest {
         assertEquals(20.0, clean.lloronaMaxHp());
         assertEquals(20.0, clean.sombreronMaxHp());
         assertEquals(32.0, clean.directionalSoundRadius());
+        assertEquals(1.0, clean.hauntingChance());
+        assertEquals(1.0, clean.minutesBetweenHauntings());
     }
 
     @Test

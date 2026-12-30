@@ -1,7 +1,7 @@
 package io.github.alexf6.mitosyfauna;
 
 import io.github.alexf6.mitosyfauna.entity.ModEntities;
-import io.github.alexf6.mitosyfauna.entity.ModSpawns;
+import io.github.alexf6.mitosyfauna.haunt.Hauntings;
 import io.github.alexf6.mitosyfauna.item.ModItems;
 import io.github.alexf6.mitosyfauna.item.ModPlayerEffects;
 import net.fabricmc.api.ModInitializer;
@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Punto de entrada principal de Mitos y Fauna.
- * Registra configuración, mitos nocturnos, reliquias y spawns por bioma.
+ * Registra configuración, mitos nocturnos, reliquias y acechos.
  */
 public class MitosYFaunaMod implements ModInitializer {
 
@@ -21,10 +21,12 @@ public class MitosYFaunaMod implements ModInitializer {
     @Override
     public void onInitialize() {
         MitosYFaunaConfig.load();
+        ModSounds.init();
+        ModParticles.init();
         ModEntities.init();
         ModItems.init();
-        ModSpawns.init();
         ModPlayerEffects.init();
+        Hauntings.init();
         LOGGER.info("Mitos y Fauna inicializado correctamente.");
     }
 
