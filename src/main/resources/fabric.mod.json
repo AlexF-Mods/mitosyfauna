@@ -3,7 +3,7 @@
 	"id": "mitosyfauna",
 	"version": "${version}",
 	"name": "Mitos y Fauna",
-	"description": "Fauna nativa colombiana (Chigüiro, Oso de anteojos, Cóndor, Rana dardo venenosa), mitos y leyendas nocturnos (El Mohán, La Patasola, La Llorona, El Sombrerón) y comerciantes locales (Tendero de barrio y Vendedor ambulante) con Pesos Colombianos.",
+	"description": "Mitos y leyendas nocturnos de Colombia: El Mohán, La Patasola, La Llorona y El Sombrerón, cada uno con su reliquia.",
 	"authors": [
 		"AlexF6"
 	],
@@ -30,6 +30,7 @@
 		"fabric-api": "*"
 	},
 	"suggests": {
-		"gastronomia": "*"
+		"faunacriolla": "*",
+		"comerciocriollo": "*"
 	}
 }

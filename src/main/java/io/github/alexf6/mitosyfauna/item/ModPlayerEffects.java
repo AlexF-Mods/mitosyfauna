@@ -1,7 +1,6 @@
 package io.github.alexf6.mitosyfauna.item;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -10,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Aplica los efectos pasivos de reliquias y prendas culturales equipadas en jugadores del servidor.
+ * Aplica los efectos pasivos de las reliquias de los mitos.
  */
 public final class ModPlayerEffects {
 
@@ -23,37 +22,22 @@ public final class ModPlayerEffects {
                 return;
             }
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                applyGearAndRelicEffects(player);
+                applyRelicEffects(player);
             }
         });
     }
 
-    private static void applyGearAndRelicEffects(ServerPlayer player) {
+    private static void applyRelicEffects(ServerPlayer player) {
         if (!player.isAlive()) {
             return;
         }
         Level level = player.level();
-        BlockPos pos = player.blockPosition();
         long dayTime = Math.floorMod(level.getOverworldClockTime(), 24000L);
         boolean isNight = dayTime >= 13000L && dayTime < 23500L;
 
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (head.is(ModItems.SOMBRERO_VUELTIAO)) {
-            player.addEffect(new MobEffectInstance(MobEffects.LUCK, 100, 0, true, false, true));
-            if (!isNight && level.canSeeSky(pos)) {
-                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 0, true, false, true));
-            }
-        } else if (head.is(ModItems.SOMBRERON_HAT) && isNight) {
+        if (head.is(ModItems.SOMBRERON_HAT) && isNight) {
             player.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 0, true, false, true));
-        }
-
-        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (chest.is(ModItems.RUANA)) {
-            player.setTicksFrozen(0);
-            float temp = level.getBiome(pos).value().getBaseTemperature();
-            if (temp < 0.35F || isNight) {
-                player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 100, 0, true, false, true));
-            }
         }
 
         ItemStack main = player.getMainHandItem();

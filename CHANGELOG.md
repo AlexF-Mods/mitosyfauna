@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.0] - Sin publicar
+### Cambiado
+- El mod queda solo con los mitos y sus reliquias. La fauna pasa a `faunacriolla`; los pesos, comerciantes y prendas, a `comerciocriollo`; las frutas y el café, a `gastronomia`. Con esos mods instalados, los mundos existentes conservan todo.
+- Los mitos sueltan pesos solo si `comerciocriollo` está instalado.
+- `chiguiroAuraRadius`, `pesosPerEmerald` y `enableGastronomiaIntegration` se mudaron con su contenido. Sus valores se conservan en este archivo para que los otros mods los lean.
+### Corregido
+- Tablas de botín en el formato de 26.3: cantidades y probabilidades se ignoraban en silencio.
+
 ## [1.0.0] - 2026-11-13
 ### Añadido
 - Cuatro especies de fauna nativa con modelos 3D, texturas y generación por biomas: Chigüiro, Oso de anteojos, Cóndor de los Andes (vuelo en círculos sobre cumbres) y Rana dardo venenosa (3 variantes).

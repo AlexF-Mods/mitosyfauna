@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mitosyfauna:item/rana_dardo_spawn_egg"
-  }
-}

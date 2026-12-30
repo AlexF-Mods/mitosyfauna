@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Punto de entrada principal de Mitos y Fauna.
- * Registra configuración, criaturas, mitos nocturnos, comerciantes, ítems y spawns por bioma.
+ * Registra configuración, mitos nocturnos, reliquias y spawns por bioma.
  */
 public class MitosYFaunaMod implements ModInitializer {
 

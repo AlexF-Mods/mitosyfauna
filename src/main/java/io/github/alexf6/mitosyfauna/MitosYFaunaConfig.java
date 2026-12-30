@@ -2,6 +2,7 @@ package io.github.alexf6.mitosyfauna;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -19,16 +20,12 @@ public record MitosYFaunaConfig(
         boolean enableHorrorDirectionalSounds,
         boolean enableMohanItemStealing,
         boolean enableSombreronMountSpooking,
-        boolean enableGastronomiaIntegration,
         double mohanMaxHp,
         double patasolaMaxHp,
         double lloronaMaxHp,
         double sombreronMaxHp,
-        double chiguiroAuraRadius,
-        double directionalSoundRadius,
-        int pesosPerEmerald
+        double directionalSoundRadius
 ) {
-
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = MitosYFaunaMod.MOD_ID + ".json";
 
@@ -37,9 +34,7 @@ public record MitosYFaunaConfig(
         patasolaMaxHp = clamp(patasolaMaxHp, 20.0, 500.0);
         lloronaMaxHp = clamp(lloronaMaxHp, 20.0, 500.0);
         sombreronMaxHp = clamp(sombreronMaxHp, 20.0, 500.0);
-        chiguiroAuraRadius = clamp(chiguiroAuraRadius, 2.0, 24.0);
         directionalSoundRadius = clamp(directionalSoundRadius, 4.0, 32.0);
-        pesosPerEmerald = Math.max(1, Math.min(64, pesosPerEmerald));
     }
 
     public static MitosYFaunaConfig defaults() {
@@ -48,14 +43,11 @@ public record MitosYFaunaConfig(
                 true,
                 true,
                 true,
-                true,
                 70.0,
                 60.0,
                 65.0,
                 80.0,
-                6.0,
-                14.0,
-                16
+                14.0
         );
     }
 
@@ -101,11 +93,24 @@ public record MitosYFaunaConfig(
     private static void write(Path path, MitosYFaunaConfig config) {
         try {
             Files.createDirectories(path.getParent());
+            // Las opciones de fauna y comercio se mudaron a faunacriolla y comerciocriollo, que las leen de este archivo
+            // la primera vez: se conservan las claves que este mod ya no usa.
+            JsonObject json = existingKeys(path);
+            GSON.toJsonTree(config).getAsJsonObject().entrySet().forEach(e -> json.add(e.getKey(), e.getValue()));
             try (Writer writer = Files.newBufferedWriter(path)) {
-                GSON.toJson(config, writer);
+                GSON.toJson(json, writer);
             }
         } catch (IOException e) {
             MitosYFaunaMod.LOGGER.warn("No se pudo guardar {}", path, e);
+        }
+    }
+
+    private static JsonObject existingKeys(Path path) throws IOException {
+        if (!Files.exists(path)) {
+            return new JsonObject();
+        }
+        try (Reader reader = Files.newBufferedReader(path)) {
+            return GSON.fromJson(reader, JsonObject.class);
         }
     }
 
@@ -118,14 +123,11 @@ public record MitosYFaunaConfig(
         Boolean enableHorrorDirectionalSounds;
         Boolean enableMohanItemStealing;
         Boolean enableSombreronMountSpooking;
-        Boolean enableGastronomiaIntegration;
         Double mohanMaxHp;
         Double patasolaMaxHp;
         Double lloronaMaxHp;
         Double sombreronMaxHp;
-        Double chiguiroAuraRadius;
         Double directionalSoundRadius;
-        Integer pesosPerEmerald;
 
         MitosYFaunaConfig toConfig(MitosYFaunaConfig d) {
             return new MitosYFaunaConfig(
@@ -133,14 +135,11 @@ public record MitosYFaunaConfig(
                     enableHorrorDirectionalSounds != null ? enableHorrorDirectionalSounds : d.enableHorrorDirectionalSounds,
                     enableMohanItemStealing != null ? enableMohanItemStealing : d.enableMohanItemStealing,
                     enableSombreronMountSpooking != null ? enableSombreronMountSpooking : d.enableSombreronMountSpooking,
-                    enableGastronomiaIntegration != null ? enableGastronomiaIntegration : d.enableGastronomiaIntegration,
                     mohanMaxHp != null ? mohanMaxHp : d.mohanMaxHp,
                     patasolaMaxHp != null ? patasolaMaxHp : d.patasolaMaxHp,
                     lloronaMaxHp != null ? lloronaMaxHp : d.lloronaMaxHp,
                     sombreronMaxHp != null ? sombreronMaxHp : d.sombreronMaxHp,
-                    chiguiroAuraRadius != null ? chiguiroAuraRadius : d.chiguiroAuraRadius,
-                    directionalSoundRadius != null ? directionalSoundRadius : d.directionalSoundRadius,
-                    pesosPerEmerald != null ? pesosPerEmerald : d.pesosPerEmerald
+                    directionalSoundRadius != null ? directionalSoundRadius : d.directionalSoundRadius
             );
         }
     }

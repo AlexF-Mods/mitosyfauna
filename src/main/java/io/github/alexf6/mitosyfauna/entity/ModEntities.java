@@ -11,38 +11,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 /**
- * Registro centralizado de todas las criaturas, mitos, comerciantes y proyectiles del mod.
+ * Registro centralizado de los mitos y del chorro de agua del Mohán.
  */
 public final class ModEntities {
-
-    // Fauna nativa
-    public static final EntityType<ChiguiroEntity> CHIGUIRO = register(
-            "chiguiro",
-            EntityType.Builder.of(ChiguiroEntity::new, MobCategory.CREATURE)
-                    .sized(0.85F, 0.75F)
-                    .clientTrackingRange(8)
-    );
-
-    public static final EntityType<OsoAnteojosEntity> OSO_ANTEOJOS = register(
-            "oso_anteojos",
-            EntityType.Builder.of(OsoAnteojosEntity::new, MobCategory.CREATURE)
-                    .sized(1.25F, 1.35F)
-                    .clientTrackingRange(8)
-    );
-
-    public static final EntityType<CondorEntity> CONDOR = register(
-            "condor",
-            EntityType.Builder.of(CondorEntity::new, MobCategory.CREATURE)
-                    .sized(0.9F, 0.85F)
-                    .clientTrackingRange(10)
-    );
-
-    public static final EntityType<RanaDardoEntity> RANA_DARDO = register(
-            "rana_dardo",
-            EntityType.Builder.of(RanaDardoEntity::new, MobCategory.CREATURE)
-                    .sized(0.45F, 0.4F)
-                    .clientTrackingRange(8)
-    );
 
     // Mitos y leyendas nocturnos
     public static final EntityType<MohanEntity> MOHAN = register(
@@ -73,22 +44,7 @@ public final class ModEntities {
                     .clientTrackingRange(10)
     );
 
-    // Comerciantes locales
-    public static final EntityType<TenderoEntity> TENDERO = register(
-            "tendero",
-            EntityType.Builder.of(TenderoEntity::new, MobCategory.CREATURE)
-                    .sized(0.65F, 1.95F)
-                    .clientTrackingRange(8)
-    );
-
-    public static final EntityType<VendedorAmbulanteEntity> VENDEDOR_AMBULANTE = register(
-            "vendedor_ambulante",
-            EntityType.Builder.of(VendedorAmbulanteEntity::new, MobCategory.CREATURE)
-                    .sized(0.65F, 1.95F)
-                    .clientTrackingRange(8)
-    );
-
-    // Proyectil compartido (chorro de agua y dardo tóxico)
+    // Chorro de agua del Mohán
     public static final EntityType<FolkProjectile> FOLK_PROJECTILE = register(
             "folk_projectile",
             EntityType.Builder.<FolkProjectile>of(FolkProjectile::new, MobCategory.MISC)
@@ -106,17 +62,9 @@ public final class ModEntities {
     }
 
     public static void init() {
-        FabricDefaultAttributeRegistry.register(CHIGUIRO, ChiguiroEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(OSO_ANTEOJOS, OsoAnteojosEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(CONDOR, CondorEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(RANA_DARDO, RanaDardoEntity.createAttributes());
-
         FabricDefaultAttributeRegistry.register(MOHAN, MohanEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(PATASOLA, PatasolaEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(LLORONA, LloronaEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SOMBRERON, SombreronEntity.createAttributes());
-
-        FabricDefaultAttributeRegistry.register(TENDERO, FolkMerchantEntity.createAttributes());
-        FabricDefaultAttributeRegistry.register(VENDEDOR_AMBULANTE, FolkMerchantEntity.createAttributes());
     }
 }

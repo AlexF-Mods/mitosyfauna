@@ -109,7 +109,7 @@ public class MohanEntity extends MythBossEntity {
     }
 
     private void fireWaterJet(ServerLevel level, LivingEntity target) {
-        FolkProjectile jet = new FolkProjectile(ModEntities.FOLK_PROJECTILE, this, level, FolkProjectile.Kind.WATER_JET);
+        FolkProjectile jet = new FolkProjectile(ModEntities.FOLK_PROJECTILE, this, level);
         jet.setPos(getX(), getEyeY() - 0.1, getZ());
         double dx = target.getX() - getX();
         double dy = target.getY(0.5) - jet.getY();

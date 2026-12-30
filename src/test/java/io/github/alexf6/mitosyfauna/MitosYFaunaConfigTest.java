@@ -19,29 +19,25 @@ class MitosYFaunaConfigTest {
         assertTrue(cfg.enableHorrorDirectionalSounds());
         assertTrue(cfg.enableMohanItemStealing());
         assertTrue(cfg.enableSombreronMountSpooking());
-        assertTrue(cfg.enableGastronomiaIntegration());
         assertEquals(70.0, cfg.mohanMaxHp());
         assertEquals(60.0, cfg.patasolaMaxHp());
         assertEquals(65.0, cfg.lloronaMaxHp());
         assertEquals(80.0, cfg.sombreronMaxHp());
-        assertEquals(16, cfg.pesosPerEmerald());
     }
 
     @Test
     void constructorClampsOutOfRangeAndInvalidNumbers() {
         MitosYFaunaConfig clean = new MitosYFaunaConfig(
-                false, true, false, true, false,
+                false, true, false, true,
                 Double.NaN, 1000.0, -5.0, Double.POSITIVE_INFINITY,
-                0.5, 99.0, 200
+                99.0
         );
         assertFalse(clean.enableMythBossBars());
         assertEquals(20.0, clean.mohanMaxHp());
         assertEquals(500.0, clean.patasolaMaxHp());
         assertEquals(20.0, clean.lloronaMaxHp());
         assertEquals(20.0, clean.sombreronMaxHp());
-        assertEquals(2.0, clean.chiguiroAuraRadius());
         assertEquals(32.0, clean.directionalSoundRadius());
-        assertEquals(64, clean.pesosPerEmerald());
     }
 
     @Test
@@ -51,11 +47,13 @@ class MitosYFaunaConfigTest {
         assertTrue(Files.exists(configPath));
         assertEquals(MitosYFaunaConfig.defaults(), created);
 
-        Files.writeString(configPath, "{\"enableMythBossBars\": false, \"pesosPerEmerald\": 20}");
+        Files.writeString(configPath, "{\"enableMythBossBars\": false, \"mohanMaxHp\": 90, \"pesosPerEmerald\": 20}");
         MitosYFaunaConfig merged = MitosYFaunaConfig.loadOrCreate(configPath);
         assertFalse(merged.enableMythBossBars());
-        assertEquals(20, merged.pesosPerEmerald());
-        assertEquals(70.0, merged.mohanMaxHp());
+        assertEquals(90.0, merged.mohanMaxHp());
+        assertEquals(60.0, merged.patasolaMaxHp());
+        // comerciocriollo y faunacriolla leen de aquí las opciones que se mudaron: no se pueden perder
+        assertTrue(Files.readString(configPath).contains("\"pesosPerEmerald\": 20"));
 
         Files.writeString(configPath, "{not valid json");
         MitosYFaunaConfig recovered = MitosYFaunaConfig.loadOrCreate(configPath);

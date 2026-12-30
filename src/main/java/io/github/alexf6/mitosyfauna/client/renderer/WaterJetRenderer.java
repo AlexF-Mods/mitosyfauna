@@ -21,7 +21,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
 /**
- * Renderizador orientado en vuelo para {@link FolkProjectile} (chorro de agua del Mohán y dardo tóxico).
+ * Renderizador orientado en vuelo para {@link FolkProjectile} (chorro de agua del Mohán).
  */
 public class WaterJetRenderer extends EntityRenderer<FolkProjectile, WaterJetRenderer.ProjectileState> {
 
@@ -29,7 +29,6 @@ public class WaterJetRenderer extends EntityRenderer<FolkProjectile, WaterJetRen
             new ModelLayerLocation(MitosYFaunaMod.id("folk_projectile"), "main");
 
     private static final Identifier WATER_TEX = MitosYFaunaMod.id("textures/entity/water_jet.png");
-    private static final Identifier DART_TEX = MitosYFaunaMod.id("textures/entity/poison_dart_entity.png");
 
     private final ProjectileModel model;
 
@@ -58,7 +57,6 @@ public class WaterJetRenderer extends EntityRenderer<FolkProjectile, WaterJetRen
     @Override
     public void extractRenderState(FolkProjectile entity, ProjectileState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
-        state.kind = entity.getKind();
         state.yRot = entity.getYRot(partialTick);
         state.xRot = entity.getXRot(partialTick);
     }
@@ -74,12 +72,11 @@ public class WaterJetRenderer extends EntityRenderer<FolkProjectile, WaterJetRen
         poseStack.translate(0.0F, 0.15F, 0.0F);
         poseStack.rotateDegrees(Axis.YP, 180.0F - state.yRot);
         poseStack.rotateDegrees(Axis.XP, state.xRot);
-        Identifier tex = state.kind == FolkProjectile.Kind.WATER_JET ? WATER_TEX : DART_TEX;
         collector.submitModel(
                 model,
                 state,
                 poseStack,
-                model.renderType(tex),
+                model.renderType(WATER_TEX),
                 state.lightCoords,
                 OverlayTexture.NO_OVERLAY,
                 -1,
@@ -91,7 +88,6 @@ public class WaterJetRenderer extends EntityRenderer<FolkProjectile, WaterJetRen
     }
 
     public static class ProjectileState extends EntityRenderState {
-        public FolkProjectile.Kind kind = FolkProjectile.Kind.WATER_JET;
         public float yRot;
         public float xRot;
     }
