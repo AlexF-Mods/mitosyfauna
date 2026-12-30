@@ -1,7 +1,14 @@
 # Changelog
 
 ## [2.0.0] - Sin publicar
+### Añadido
+- Acechos: antes de aparecer, cada mito se anuncia con sonidos y huellas cada vez más cerca.
+- Una protección por leyenda: ofrenda al Mohán, animales domesticados contra la Patasola, velas encendidas contra la Llorona y sombrero contra el Sombrerón.
+- Tabaco y vela de ánimas, que llama al mito del lugar.
+- Voces propias para los cuatro mitos, con subtítulos. Ya no usan sonidos de ghast, zorro, ahogado, esqueleto ni bruja.
+- Opciones `hauntingChance` y `minutesBetweenHauntings`.
 ### Cambiado
+- Los mitos ya no se generan como un monstruo más: solo llegan por un acecho, la vela, un huevo o un comando.
 - El mod queda solo con los mitos y sus reliquias. La fauna pasa a `faunacriolla`; los pesos, comerciantes y prendas, a `comerciocriollo`; las frutas y el café, a `gastronomia`. Con esos mods instalados, los mundos existentes conservan todo.
 - Los mitos sueltan pesos solo si `comerciocriollo` está instalado.
 - Los cuatro mitos tienen modelos, texturas y huevos nuevos, hechos desde cero, con pose de ataque y partes que brillan de noche: Llorona flotante con chal vacío, Mohán de roca y musgo, Patasola con raíces y mandíbula, y Sombrerón arriero con farol y velas.
