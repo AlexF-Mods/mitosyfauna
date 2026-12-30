@@ -32,6 +32,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Clase base compartida para los cuatro mitos y leyendas nocturnos del mod.
@@ -48,6 +49,8 @@ public abstract class MythBossEntity extends Monster {
 
     private final ServerBossEvent bossEvent;
     private int horrorSoundCooldown = 40;
+    private UUID grudgeAgainst;
+    private int grudgeSince;
     /** Llegó de noche por un acecho: se va al amanecer. Los de huevo o comando se quedan. */
     private boolean leavesAtDawn;
 
@@ -79,7 +82,18 @@ public abstract class MythBossEntity extends Monster {
     }
 
     private boolean holdsGrudge(Player player) {
-        return this.getLastHurtByMob() == player && this.tickCount - this.getLastHurtByMobTimestamp() < GRUDGE_TICKS;
+        return player.getUUID().equals(grudgeAgainst) && this.tickCount - grudgeSince < GRUDGE_TICKS;
+    }
+
+    /** Recuerda al jugador aparte: {@code getLastHurtByMob} lo olvida en cuanto muerde su perro. */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt && source.getEntity() instanceof Player player) {
+            this.grudgeAgainst = player.getUUID();
+            this.grudgeSince = this.tickCount;
+        }
+        return hurt;
     }
 
     private void respectWardsAndDawn(ServerLevel level) {
