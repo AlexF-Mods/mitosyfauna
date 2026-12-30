@@ -30,6 +30,17 @@ Cada leyenda dice cómo librarse. La protección sirve durante el acecho y tambi
 
 Los biomas (`haunted_by/<mito>`), las ofrendas (`mohan_offerings`) y los sombreros (`sombreron_hats`) son etiquetas, y el regalo del Mohán es la tabla `gameplay/mohan_gift`: todo se cambia con un datapack.
 
+### Guaridas
+
+| Lugar | Dónde | Qué hay |
+|---|---|---|
+| **Cueva del Mohán** (`mohan_cave`) | Ríos y pantanos | Una roca con cara y cuernos: se entra por la boca. Pozo, campamento de un pescador con su cuaderno y tabaco, y el tesoro al fondo |
+| **Casa abandonada** (`abandoned_house`) | Bosques, llanuras y praderas | La casa de la Llorona: cuna vacía, diario, velas apagadas, un mechero en el barril y el baúl junto a la cuna |
+
+Abrir o romper el tesoro por primera vez **despierta a su dueño, a cualquier hora**: hay unos 30 segundos para huir, pelear o usar su protección, y aparece dentro del lugar. Los libros cuentan cuál es. No pasa nada en creativo ni en pacífico. Para encontrarlos con comandos: `/locate structure mitosyfauna:mohan_cave`.
+
+Solo se generan en terreno nuevo. Las estructuras y sus datos salen de `python3 tools/build_lairs.py`; los biomas son las etiquetas `has_structure/<lugar>`.
+
 ## Fauna y comercio
 
 Desde la 2.0.0 este mod es solo mitos y reliquias. Lo demás vive en mods independientes y opcionales:

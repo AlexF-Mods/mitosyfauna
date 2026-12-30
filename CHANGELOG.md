@@ -4,6 +4,7 @@
 ### Añadido
 - Acechos: antes de aparecer, cada mito se anuncia con sonidos y huellas cada vez más cerca.
 - Una protección por leyenda: ofrenda al Mohán, animales domesticados contra la Patasola, velas encendidas contra la Llorona y sombrero contra el Sombrerón.
+- Cueva del Mohán y casa abandonada, cada una con un tesoro que despierta a su dueño y un libro que explica cómo calmarlo.
 - Tabaco y vela de ánimas, que llama al mito del lugar.
 - Voces propias para los cuatro mitos, con subtítulos. Ya no usan sonidos de ghast, zorro, ahogado, esqueleto ni bruja.
 - Opciones `hauntingChance` y `minutesBetweenHauntings`.
