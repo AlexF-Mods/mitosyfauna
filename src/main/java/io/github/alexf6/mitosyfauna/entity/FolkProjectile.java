@@ -67,7 +67,7 @@ public class FolkProjectile extends ThrowableProjectile {
             double dz = target.getZ() - getZ();
             double len = Math.max(0.01, Math.hypot(dx, dz));
             living.push((dx / len) * 0.55, 0.25, (dz / len) * 0.55);
-            living.needsSync = true;
+            living.syncVelocity = true;
         }
         serverLevel.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_SPLASH, getSoundSource(), 0.9F, 1.1F);
     }

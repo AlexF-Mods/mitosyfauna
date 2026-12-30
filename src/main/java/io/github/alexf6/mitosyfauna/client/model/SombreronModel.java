@@ -169,6 +169,7 @@ public class SombreronModel extends EntityModel<FolkRenderState> {
         float raise = state.angry ? -0.9F : 0.0F;
         this.rightArm.xRot += raise - swing * 0.3F;
         this.leftArm.xRot += raise + swing * 0.3F;
+        this.leftArm.xRot += state.strike() * 1.2F;
         // El farol cuelga: compensa el giro del brazo
         this.lantern.xRot -= raise - swing * 0.3F;
         this.lantern.zRot += breath * 0.08F;

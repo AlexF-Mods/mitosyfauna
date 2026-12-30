@@ -510,6 +510,8 @@ public class MadremonteModel extends EntityModel<FolkRenderState> {
         float raise = state.angry ? -1.0F : 0.0F;
         this.rightArm.xRot += raise + sway * 0.05F - step * 0.2F;
         this.leftArm.xRot += raise - sway * 0.05F + step * 0.2F;
+        this.rightArm.xRot += state.strike() * 1.0F;
+        this.leftArm.xRot += state.strike() * 1.0F;
         this.rightForearm.xRot += drift * 0.06F;
         this.leftForearm.xRot -= drift * 0.06F;
     }

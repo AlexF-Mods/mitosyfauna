@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +35,9 @@ public enum Myth {
     LLORONA(ModEntities.LLORONA, ModSounds.LLORONA, new Trail(ModParticles.LLORONA_PRINT, 0.8, 0.16), Ward.LIT_CANDLE),
     SOMBRERON(ModEntities.SOMBRERON, ModSounds.SOMBRERON, new Trail(ModParticles.SOMBRERON_PRINT, 0.7, 0.24), Ward.HAT),
     MADREMONTE(ModEntities.MADREMONTE, ModSounds.MADREMONTE, new Trail(ModParticles.MADREMONTE_PRINT, 1.0, 0.35), Ward.SAPLINGS, Lure.FELLED_TREES),
-    SILBON(ModEntities.SILBON, ModSounds.SILBON, new Trail(ModParticles.SILBON_PRINT, 1.2, 0.18), Ward.DOG_OR_CHILI, Lure.TRAVELLERS);
+    SILBON(ModEntities.SILBON, ModSounds.SILBON, new Trail(ModParticles.SILBON_PRINT, 1.2, 0.18), Ward.DOG_OR_CHILI, Lure.TRAVELLERS),
+    CANDILEJA(ModEntities.CANDILEJA, ModSounds.CANDILEJA, new Trail(ModParticles.CANDILEJA_PRINT, 1.6, 0.0), Ward.SHOUT, Lure.TRAVELLERS),
+    HOMBRE_CAIMAN(ModEntities.HOMBRE_CAIMAN, ModSounds.HOMBRE_CAIMAN, new Trail(ModParticles.HOMBRE_CAIMAN_PRINT, 0.9, 0.3), Ward.FOOD);
 
     /** A quién busca por su cuenta. La vela de ánimas los llama a todos por igual. */
     private enum Lure { ANYONE, TRAVELLERS, FELLED_TREES }
@@ -83,6 +86,11 @@ public enum Myth {
         return this == SILBON ? HauntingPlan.decoyDistance(real) : real;
     }
 
+    /** Si puede aparecer en medio del agua, sin suelo firme cerca. */
+    boolean risesFromWater() {
+        return this == MOHAN || this == HOMBRE_CAIMAN;
+    }
+
     /** Dueño de un cofre sin abrir, según su botín {@code chests/<mito>_treasure}. */
     public static Optional<Myth> guarding(ResourceKey<LootTable> loot) {
         return Arrays.stream(values()).filter(myth -> myth.treasure.equals(loot)).findFirst();
@@ -109,6 +117,9 @@ public enum Myth {
     public void acceptWard(ServerLevel level, Player player) {
         ward.accept(level, player);
         player.sendOverlayMessage(message("warded"));
+        if (player instanceof ServerPlayer calmer) {
+            Achievements.calmed(calmer, this);
+        }
     }
 
     public Component omenMessage() {
@@ -119,7 +130,7 @@ public enum Myth {
         return Component.translatable("haunting.mitosyfauna." + key() + "." + kind);
     }
 
-    private String key() {
+    String key() {
         return name().toLowerCase(Locale.ROOT);
     }
 }

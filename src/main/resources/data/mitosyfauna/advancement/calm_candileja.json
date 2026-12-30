@@ -1,0 +1,25 @@
+{
+  "parent": "mitosyfauna:calm_sombreron",
+  "display": {
+    "icon": {
+      "id": "minecraft:goat_horn"
+    },
+    "title": {
+      "translate": "advancements.mitosyfauna.calm_candileja.title"
+    },
+    "description": {
+      "translate": "advancements.mitosyfauna.calm_candileja.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "calmed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "calmed"
+    ]
+  ]
+}

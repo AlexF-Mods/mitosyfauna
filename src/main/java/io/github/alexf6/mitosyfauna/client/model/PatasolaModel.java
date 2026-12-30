@@ -175,6 +175,8 @@ public class PatasolaModel extends EntityModel<FolkRenderState> {
         float reach = state.angry ? -0.9F : 0.0F;
         this.rightArm.xRot += reach + hop * 0.5F + breath * 0.04F;
         this.leftArm.xRot += reach - hop * 0.5F - breath * 0.04F;
+        this.rightArm.xRot += state.strike() * 1.1F;
+        this.leftArm.xRot += state.strike() * 0.8F;
         this.jaw.xRot += state.angry ? 0.35F + breath * 0.1F : breath * 0.04F;
     }
 }

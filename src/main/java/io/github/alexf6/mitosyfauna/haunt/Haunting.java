@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.ClipContext;
@@ -112,6 +113,19 @@ final class Haunting {
         return new Vec3(x, top.getY() - 1 + floor.getCollisionShape(level, top.below()).max(Direction.Axis.Y), z);
     }
 
+    /** Metido hasta el pecho en el agua de esa columna, o {@code null} si ahí no hay agua a la altura del jugador. */
+    private static Vec3 waterSurface(ServerLevel level, ServerPlayer player, double x, double z) {
+        BlockPos column = BlockPos.containing(x, player.getY(), z);
+        if (!level.isLoaded(column)) {
+            return null;
+        }
+        BlockPos surface = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column).below();
+        if (Math.abs(surface.getY() - player.getY()) > MAX_STEP || !level.getFluidState(surface).is(FluidTags.WATER)) {
+            return null;
+        }
+        return new Vec3(x, surface.getY(), z);
+    }
+
     private boolean arrive(ServerLevel level, ServerPlayer player) {
         return cause == Cause.TREASURE && arriveIndoors(level, player) || arriveOutdoors(level, player);
     }
@@ -151,7 +165,12 @@ final class Haunting {
     private boolean arriveFromBearing(ServerLevel level, ServerPlayer player) {
         double angle = Math.toRadians(bearing + (player.getRandom().nextDouble() - 0.5) * ARRIVAL_SPREAD);
         double distance = HauntingPlan.distance(HauntingPlan.OMENS);
-        Vec3 spot = ground(level, player, player.getX() - Math.sin(angle) * distance, player.getZ() + Math.cos(angle) * distance);
+        double x = player.getX() - Math.sin(angle) * distance;
+        double z = player.getZ() + Math.cos(angle) * distance;
+        Vec3 spot = ground(level, player, x, z);
+        if (spot == null && myth.risesFromWater()) {
+            spot = waterSurface(level, player, x, z);
+        }
         return spot != null && appear(level, player, spot);
     }
 

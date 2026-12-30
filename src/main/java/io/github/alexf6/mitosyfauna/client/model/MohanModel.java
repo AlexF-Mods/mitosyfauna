@@ -162,6 +162,7 @@ public class MohanModel extends EntityModel<FolkRenderState> {
         this.leftLeg.xRot -= swing * 0.8F;
         this.rightArm.xRot -= swing * 0.6F - breath * 0.03F;
         this.leftArm.xRot += state.holdingStolen ? -0.7F : swing * 0.6F + breath * 0.03F;
+        this.rightArm.xRot -= state.strike() * 1.5F;
         this.beard.xRot += breath * 0.05F;
         this.stolenBundle.visible = state.holdingStolen;
     }

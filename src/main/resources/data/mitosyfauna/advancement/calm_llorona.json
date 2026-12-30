@@ -1,0 +1,25 @@
+{
+  "parent": "mitosyfauna:calm_mohan",
+  "display": {
+    "icon": {
+      "id": "minecraft:candle"
+    },
+    "title": {
+      "translate": "advancements.mitosyfauna.calm_llorona.title"
+    },
+    "description": {
+      "translate": "advancements.mitosyfauna.calm_llorona.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "calmed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "calmed"
+    ]
+  ]
+}

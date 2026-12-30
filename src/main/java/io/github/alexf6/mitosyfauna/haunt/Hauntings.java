@@ -46,24 +46,31 @@ public final class Hauntings {
     public static void init() {
         Treasures.init();
         ForestDebt.init();
+        Shouts.init();
         ServerTickEvents.END_SERVER_TICK.register(Hauntings::tick);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             ACTIVE.clear();
             LAST.clear();
             LAST_SEEN.clear();
             ForestDebt.clear();
+            Shouts.clear();
         });
     }
 
     /** Llama ya a un mito del lugar. Devuelve {@code false} si aquí o a esta hora no responde ninguno. */
     public static boolean call(ServerPlayer player) {
-        return !ACTIVE.containsKey(player.getUUID()) && canBeHaunted(player) && start(player, myth -> true);
+        boolean answered = !ACTIVE.containsKey(player.getUUID()) && canBeHaunted(player) && start(player, myth -> true);
+        if (answered) {
+            Achievements.calledMyth(player);
+        }
+        return answered;
     }
 
     /** El dueño de un tesoro viene por quien lo toca, a cualquier hora. */
     static void awaken(ServerPlayer player, Myth myth) {
         if (!ACTIVE.containsKey(player.getUUID()) && isPrey(player) && allowsMyths(player)) {
             begin(player, myth, Haunting.Cause.TREASURE);
+            Achievements.wokeOwner(player);
         }
     }
 
@@ -105,6 +112,7 @@ public final class Hauntings {
         }
         ForestDebt.forgive(player);
         if (Myth.MADREMONTE.isWardedBy(level, player)) {
+            Achievements.calmed(player, Myth.MADREMONTE);
             return false;
         }
         begin(player, Myth.MADREMONTE, Haunting.Cause.FELLED_TREES);

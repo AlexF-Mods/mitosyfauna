@@ -29,6 +29,11 @@ import java.util.List;
  */
 public final class ItemAbilities {
 
+    private static final double EMBER_RADIUS = 5.0;
+    private static final float EMBER_SECONDS = 6.0F;
+    private static final int EMBER_COOLDOWN = 500;
+    private static final int FLASK_TICKS = 600;
+    private static final int FLASK_COOLDOWN = 1800;
     private static final int ORCHID_RANGE = 4;
     private static final int ORCHID_HEIGHT = 1;
     private static final int ORCHID_COOLDOWN = 1200;
@@ -61,7 +66,7 @@ public final class ItemAbilities {
         if (!level.isClientSide()) {
             Vec3 look = player.getLookAngle();
             player.push(look.x * 1.15, 0.32, look.z * 1.15);
-            player.needsSync = true;
+            player.syncVelocity = true;
             player.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 1));
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 220, 0));
             player.getCooldowns().addCooldown(stack, 160);
@@ -122,6 +127,41 @@ public final class ItemAbilities {
             }
             level.playSound(null, center, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 0.8F);
             player.getCooldowns().addCooldown(stack, ORCHID_COOLDOWN);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    public static InteractionResult useCandilejaEmber(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(stack)) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel serverLevel) {
+            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0));
+            for (Monster mob : level.getEntitiesOfClass(Monster.class, player.getBoundingBox().inflate(EMBER_RADIUS))) {
+                mob.igniteForSeconds(EMBER_SECONDS);
+            }
+            serverLevel.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 50, 1.8, 0.4, 1.8, 0.03);
+            level.playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 0.8F);
+            player.getCooldowns().addCooldown(stack, EMBER_COOLDOWN);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Un trago de la pócima: piel de caimán por un rato, con la contraparte de caminar pesado. */
+    public static InteractionResult useCaimanFlask(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(stack)) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, FLASK_TICKS, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, FLASK_TICKS, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, FLASK_TICKS, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, FLASK_TICKS, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, FLASK_TICKS, 0));
+            level.playSound(null, player.blockPosition(), SoundEvents.GENERIC_DRINK.value(), SoundSource.PLAYERS, 1.0F, 0.8F);
+            player.getCooldowns().addCooldown(stack, FLASK_COOLDOWN);
         }
         return InteractionResult.SUCCESS;
     }

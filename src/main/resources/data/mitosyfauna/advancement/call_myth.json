@@ -1,0 +1,25 @@
+{
+  "parent": "mitosyfauna:root",
+  "display": {
+    "icon": {
+      "id": "mitosyfauna:soul_candle"
+    },
+    "title": {
+      "translate": "advancements.mitosyfauna.call_myth.title"
+    },
+    "description": {
+      "translate": "advancements.mitosyfauna.call_myth.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "called": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "called"
+    ]
+  ]
+}

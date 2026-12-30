@@ -1,11 +1,11 @@
 package io.github.alexf6.mitosyfauna.client.renderer;
 
 import io.github.alexf6.mitosyfauna.MitosYFaunaMod;
+import io.github.alexf6.mitosyfauna.entity.MythBossEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;
 
 import java.util.function.BiConsumer;
@@ -14,7 +14,7 @@ import java.util.function.BiConsumer;
  * Renderizador genérico reutilizable para los mobs de Mitos y Fauna.
  * Evita duplicar clases boilerplate manteniendo la extracción segura hacia {@link FolkRenderState}.
  */
-public class FolkMobRenderer<T extends Mob, M extends EntityModel<FolkRenderState>>
+public class FolkMobRenderer<T extends MythBossEntity, M extends EntityModel<FolkRenderState>>
         extends MobRenderer<T, FolkRenderState, M> {
 
     private final Identifier texture;
@@ -44,6 +44,9 @@ public class FolkMobRenderer<T extends Mob, M extends EntityModel<FolkRenderStat
         super.extractRenderState(entity, state, partialTick);
         state.angry = entity.isAggressive();
         state.holdingStolen = false;
+        state.swing = entity.getSwingAnimation(partialTick);
+        state.specialTicks = entity.specialTicks(partialTick);
+        state.swimAmount = entity.swimAmount(partialTick);
         extraExtractor.accept(entity, state);
     }
 

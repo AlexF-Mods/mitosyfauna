@@ -47,6 +47,10 @@ public final class ModItems {
             p -> new FolkLoreItem(p.stacksTo(1), "item.mitosyfauna.llorona_tear.desc", ItemAbilities::useLloronaTear));
     public static final Item MADREMONTE_ORCHID = register("madremonte_orchid",
             p -> new FolkLoreItem(p.stacksTo(1), "item.mitosyfauna.madremonte_orchid.desc", ItemAbilities::useMadremonteOrchid));
+    public static final Item CANDILEJA_EMBER = register("candileja_ember",
+            p -> new FolkLoreItem(p.stacksTo(1).fireResistant(), "item.mitosyfauna.candileja_ember.desc", ItemAbilities::useCandilejaEmber));
+    public static final Item CAIMAN_FLASK = register("caiman_flask",
+            p -> new FolkLoreItem(p.stacksTo(1), "item.mitosyfauna.caiman_flask.desc", ItemAbilities::useCaimanFlask));
 
     // Para tratar con los mitos
     public static final Item TOBACCO = register("tobacco",
@@ -77,6 +81,8 @@ public final class ModItems {
     public static final Item SOMBRERON_SPAWN_EGG = registerSpawnEgg("sombreron_spawn_egg", ModEntities.SOMBRERON);
     public static final Item MADREMONTE_SPAWN_EGG = registerSpawnEgg("madremonte_spawn_egg", ModEntities.MADREMONTE);
     public static final Item SILBON_SPAWN_EGG = registerSpawnEgg("silbon_spawn_egg", ModEntities.SILBON);
+    public static final Item CANDILEJA_SPAWN_EGG = registerSpawnEgg("candileja_spawn_egg", ModEntities.CANDILEJA);
+    public static final Item HOMBRE_CAIMAN_SPAWN_EGG = registerSpawnEgg("hombre_caiman_spawn_egg", ModEntities.HOMBRE_CAIMAN);
 
     public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
@@ -88,6 +94,8 @@ public final class ModItems {
             PATASOLA_CLAW,
             LLORONA_TEAR,
             MADREMONTE_ORCHID,
+            CANDILEJA_EMBER,
+            CAIMAN_FLASK,
             TOBACCO,
             SOUL_CANDLE
     );
@@ -101,7 +109,9 @@ public final class ModItems {
             LLORONA_SPAWN_EGG,
             SOMBRERON_SPAWN_EGG,
             MADREMONTE_SPAWN_EGG,
-            SILBON_SPAWN_EGG
+            SILBON_SPAWN_EGG,
+            CANDILEJA_SPAWN_EGG,
+            HOMBRE_CAIMAN_SPAWN_EGG
     );
     private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, GEAR_ITEMS, SPAWN_EGG_ITEMS)
             .flatMap(List::stream)

@@ -7,6 +7,9 @@ import io.github.alexf6.mitosyfauna.logic.HorrorAiLogic;
 import io.github.alexf6.mitosyfauna.logic.HorrorAiLogic.Vec3d;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -55,7 +58,13 @@ public abstract class MythBossEntity extends Monster {
     private static final int GRUDGE_TICKS = 400;
 
     private final ServerBossEvent bossEvent;
+    private static final EntityDataAccessor<Boolean> DATA_SPECIAL =
+            SynchedEntityData.defineId(MythBossEntity.class, EntityDataSerializers.BOOLEAN);
+
     private int horrorSoundCooldown = 40;
+    /** Ticks desde que empezó el ataque especial; el cliente los cuenta por su lado. */
+    private int specialTicks;
+    private int specialLength;
     private UUID grudgeAgainst;
     private int grudgeSince;
     /** Llegó de noche por un acecho: se va al amanecer. Los de huevo o comando se quedan. */
@@ -70,6 +79,51 @@ public abstract class MythBossEntity extends Monster {
         this.bossEvent = new ServerBossEvent(this.getUUID(), this.getDisplayName(), barColor, BossEvent.BossBarOverlay.PROGRESS);
         this.bossEvent.setVisible(true);
         this.xpReward = 25;
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_SPECIAL, false);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        this.specialTicks = isUsingSpecial() ? this.specialTicks + 1 : 0;
+        if (!this.level().isClientSide() && this.specialTicks > this.specialLength) {
+            stopSpecial();
+        }
+    }
+
+    /** Empieza un ataque con animación propia, que dura {@code ticks} salvo que {@link #stopSpecial} lo corte. */
+    protected final void startSpecial(int ticks) {
+        this.specialTicks = 0;
+        this.specialLength = ticks;
+        this.entityData.set(DATA_SPECIAL, true);
+    }
+
+    protected final void stopSpecial() {
+        this.specialTicks = 0;
+        this.entityData.set(DATA_SPECIAL, false);
+    }
+
+    protected final boolean isUsingSpecial() {
+        return this.entityData.get(DATA_SPECIAL);
+    }
+
+    protected final int specialTicks() {
+        return specialTicks;
+    }
+
+    /** Avance del ataque especial para animarlo; 0 si no hay ninguno. */
+    public float specialTicks(float partialTick) {
+        return specialTicks == 0 ? 0.0F : specialTicks - 1 + partialTick;
+    }
+
+    /** De 0, erguido, a 1, tendido en el agua, para los mitos que nadan. Solo para dibujarlos. */
+    public float swimAmount(float partialTick) {
+        return 0.0F;
     }
 
     protected abstract double configuredMaxHealth();

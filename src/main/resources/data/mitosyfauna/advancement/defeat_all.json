@@ -1,0 +1,139 @@
+{
+  "parent": "mitosyfauna:defeat_any",
+  "display": {
+    "icon": {
+      "id": "mitosyfauna:sombreron_hat"
+    },
+    "title": {
+      "translate": "advancements.mitosyfauna.defeat_all.title"
+    },
+    "description": {
+      "translate": "advancements.mitosyfauna.defeat_all.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "mohan": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:mohan"
+          }
+        }
+      }
+    },
+    "patasola": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:patasola"
+          }
+        }
+      }
+    },
+    "llorona": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:llorona"
+          }
+        }
+      }
+    },
+    "sombreron": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:sombreron"
+          }
+        }
+      }
+    },
+    "madremonte": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:madremonte"
+          }
+        }
+      }
+    },
+    "silbon": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:silbon"
+          }
+        }
+      }
+    },
+    "candileja": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:candileja"
+          }
+        }
+      }
+    },
+    "hombre_caiman": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "mitosyfauna:hombre_caiman"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mohan"
+    ],
+    [
+      "patasola"
+    ],
+    [
+      "llorona"
+    ],
+    [
+      "sombreron"
+    ],
+    [
+      "madremonte"
+    ],
+    [
+      "silbon"
+    ],
+    [
+      "candileja"
+    ],
+    [
+      "hombre_caiman"
+    ]
+  ]
+}

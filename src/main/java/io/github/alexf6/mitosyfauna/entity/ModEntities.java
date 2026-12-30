@@ -59,6 +59,21 @@ public final class ModEntities {
                     .clientTrackingRange(10)
     );
 
+    public static final EntityType<CandilejaEntity> CANDILEJA = register(
+            "candileja",
+            EntityType.Builder.of(CandilejaEntity::new, MobCategory.MONSTER)
+                    .sized(0.95F, 1.4F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+    );
+
+    public static final EntityType<HombreCaimanEntity> HOMBRE_CAIMAN = register(
+            "hombre_caiman",
+            EntityType.Builder.of(HombreCaimanEntity::new, MobCategory.MONSTER)
+                    .sized(0.95F, 1.95F)
+                    .clientTrackingRange(10)
+    );
+
     // Chorro de agua del Mohán
     public static final EntityType<FolkProjectile> FOLK_PROJECTILE = register(
             "folk_projectile",
@@ -83,5 +98,7 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(SOMBRERON, SombreronEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(MADREMONTE, MadremonteEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SILBON, SilbonEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CANDILEJA, CandilejaEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(HOMBRE_CAIMAN, HombreCaimanEntity.createAttributes());
     }
 }

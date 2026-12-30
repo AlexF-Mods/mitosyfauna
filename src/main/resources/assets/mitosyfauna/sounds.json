@@ -232,5 +232,83 @@
     "sounds": [
       "mitosyfauna:entity/silbon/leave"
     ]
+  },
+  "entity.candileja.ambient": {
+    "subtitle": "subtitles.mitosyfauna.candileja.ambient",
+    "sounds": [
+      "mitosyfauna:entity/candileja/ambient1",
+      "mitosyfauna:entity/candileja/ambient2"
+    ]
+  },
+  "entity.candileja.omen": {
+    "subtitle": "subtitles.mitosyfauna.candileja.omen",
+    "sounds": [
+      "mitosyfauna:entity/candileja/omen1",
+      "mitosyfauna:entity/candileja/omen2"
+    ]
+  },
+  "entity.candileja.hurt": {
+    "subtitle": "subtitles.mitosyfauna.candileja.hurt",
+    "sounds": [
+      "mitosyfauna:entity/candileja/hurt1",
+      "mitosyfauna:entity/candileja/hurt2"
+    ]
+  },
+  "entity.candileja.special": {
+    "subtitle": "subtitles.mitosyfauna.candileja.special",
+    "sounds": [
+      "mitosyfauna:entity/candileja/special"
+    ]
+  },
+  "entity.candileja.death": {
+    "subtitle": "subtitles.mitosyfauna.candileja.death",
+    "sounds": [
+      "mitosyfauna:entity/candileja/death"
+    ]
+  },
+  "entity.candileja.leave": {
+    "subtitle": "subtitles.mitosyfauna.candileja.leave",
+    "sounds": [
+      "mitosyfauna:entity/candileja/leave"
+    ]
+  },
+  "entity.hombre_caiman.ambient": {
+    "subtitle": "subtitles.mitosyfauna.hombre_caiman.ambient",
+    "sounds": [
+      "mitosyfauna:entity/hombre_caiman/ambient1",
+      "mitosyfauna:entity/hombre_caiman/ambient2"
+    ]
+  },
+  "entity.hombre_caiman.omen": {
+    "subtitle": "subtitles.mitosyfauna.hombre_caiman.omen",
+    "sounds": [
+      "mitosyfauna:entity/hombre_caiman/omen1",
+      "mitosyfauna:entity/hombre_caiman/omen2"
+    ]
+  },
+  "entity.hombre_caiman.hurt": {
+    "subtitle": "subtitles.mitosyfauna.hombre_caiman.hurt",
+    "sounds": [
+      "mitosyfauna:entity/hombre_caiman/hurt1",
+      "mitosyfauna:entity/hombre_caiman/hurt2"
+    ]
+  },
+  "entity.hombre_caiman.special": {
+    "subtitle": "subtitles.mitosyfauna.hombre_caiman.special",
+    "sounds": [
+      "mitosyfauna:entity/hombre_caiman/special"
+    ]
+  },
+  "entity.hombre_caiman.death": {
+    "subtitle": "subtitles.mitosyfauna.hombre_caiman.death",
+    "sounds": [
+      "mitosyfauna:entity/hombre_caiman/death"
+    ]
+  },
+  "entity.hombre_caiman.leave": {
+    "subtitle": "subtitles.mitosyfauna.hombre_caiman.leave",
+    "sounds": [
+      "mitosyfauna:entity/hombre_caiman/leave"
+    ]
   }
 }

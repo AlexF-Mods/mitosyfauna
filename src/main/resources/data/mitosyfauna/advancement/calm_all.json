@@ -1,0 +1,67 @@
+{
+  "parent": "mitosyfauna:call_myth",
+  "display": {
+    "icon": {
+      "id": "mitosyfauna:soul_candle"
+    },
+    "title": {
+      "translate": "advancements.mitosyfauna.calm_all.title"
+    },
+    "description": {
+      "translate": "advancements.mitosyfauna.calm_all.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "mohan": {
+      "trigger": "minecraft:impossible"
+    },
+    "patasola": {
+      "trigger": "minecraft:impossible"
+    },
+    "llorona": {
+      "trigger": "minecraft:impossible"
+    },
+    "sombreron": {
+      "trigger": "minecraft:impossible"
+    },
+    "madremonte": {
+      "trigger": "minecraft:impossible"
+    },
+    "silbon": {
+      "trigger": "minecraft:impossible"
+    },
+    "candileja": {
+      "trigger": "minecraft:impossible"
+    },
+    "hombre_caiman": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "mohan"
+    ],
+    [
+      "patasola"
+    ],
+    [
+      "llorona"
+    ],
+    [
+      "sombreron"
+    ],
+    [
+      "madremonte"
+    ],
+    [
+      "silbon"
+    ],
+    [
+      "candileja"
+    ],
+    [
+      "hombre_caiman"
+    ]
+  ]
+}

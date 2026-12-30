@@ -21,12 +21,15 @@ public record MitosYFaunaConfig(
         boolean enableMohanItemStealing,
         boolean enableSombreronMountSpooking,
         boolean enableMadremonteDisorientation,
+        boolean enableCaimanDeathRoll,
         double mohanMaxHp,
         double patasolaMaxHp,
         double lloronaMaxHp,
         double sombreronMaxHp,
         double madremonteMaxHp,
         double silbonMaxHp,
+        double candilejaMaxHp,
+        double hombreCaimanMaxHp,
         double directionalSoundRadius,
         double hauntingChance,
         double minutesBetweenHauntings,
@@ -42,6 +45,8 @@ public record MitosYFaunaConfig(
         sombreronMaxHp = clamp(sombreronMaxHp, 20.0, 500.0);
         madremonteMaxHp = clamp(madremonteMaxHp, 20.0, 500.0);
         silbonMaxHp = clamp(silbonMaxHp, 20.0, 500.0);
+        candilejaMaxHp = clamp(candilejaMaxHp, 20.0, 500.0);
+        hombreCaimanMaxHp = clamp(hombreCaimanMaxHp, 20.0, 500.0);
         directionalSoundRadius = clamp(directionalSoundRadius, 4.0, 32.0);
         hauntingChance = clamp(hauntingChance, 0.0, 1.0);
         minutesBetweenHauntings = clamp(minutesBetweenHauntings, 1.0, 1440.0);
@@ -55,12 +60,15 @@ public record MitosYFaunaConfig(
                 true,
                 true,
                 true,
+                true,
                 70.0,
                 60.0,
                 65.0,
                 80.0,
                 90.0,
                 70.0,
+                60.0,
+                85.0,
                 14.0,
                 0.1,
                 15.0,
@@ -141,12 +149,15 @@ public record MitosYFaunaConfig(
         Boolean enableMohanItemStealing;
         Boolean enableSombreronMountSpooking;
         Boolean enableMadremonteDisorientation;
+        Boolean enableCaimanDeathRoll;
         Double mohanMaxHp;
         Double patasolaMaxHp;
         Double lloronaMaxHp;
         Double sombreronMaxHp;
         Double madremonteMaxHp;
         Double silbonMaxHp;
+        Double candilejaMaxHp;
+        Double hombreCaimanMaxHp;
         Double directionalSoundRadius;
         Double hauntingChance;
         Double minutesBetweenHauntings;
@@ -159,12 +170,15 @@ public record MitosYFaunaConfig(
                     enableMohanItemStealing != null ? enableMohanItemStealing : d.enableMohanItemStealing,
                     enableSombreronMountSpooking != null ? enableSombreronMountSpooking : d.enableSombreronMountSpooking,
                     enableMadremonteDisorientation != null ? enableMadremonteDisorientation : d.enableMadremonteDisorientation,
+                    enableCaimanDeathRoll != null ? enableCaimanDeathRoll : d.enableCaimanDeathRoll,
                     mohanMaxHp != null ? mohanMaxHp : d.mohanMaxHp,
                     patasolaMaxHp != null ? patasolaMaxHp : d.patasolaMaxHp,
                     lloronaMaxHp != null ? lloronaMaxHp : d.lloronaMaxHp,
                     sombreronMaxHp != null ? sombreronMaxHp : d.sombreronMaxHp,
                     madremonteMaxHp != null ? madremonteMaxHp : d.madremonteMaxHp,
                     silbonMaxHp != null ? silbonMaxHp : d.silbonMaxHp,
+                    candilejaMaxHp != null ? candilejaMaxHp : d.candilejaMaxHp,
+                    hombreCaimanMaxHp != null ? hombreCaimanMaxHp : d.hombreCaimanMaxHp,
                     directionalSoundRadius != null ? directionalSoundRadius : d.directionalSoundRadius,
                     hauntingChance != null ? hauntingChance : d.hauntingChance,
                     minutesBetweenHauntings != null ? minutesBetweenHauntings : d.minutesBetweenHauntings,

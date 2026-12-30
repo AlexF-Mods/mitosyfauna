@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:bread",
+    {
+      "id": "gastronomia:queso",
+      "required": false
+    },
+    {
+      "id": "gastronomia:pandebono",
+      "required": false
+    },
+    {
+      "id": "gastronomia:bunuelo",
+      "required": false
+    },
+    {
+      "id": "gastronomia:arepa",
+      "required": false
+    }
+  ]
+}

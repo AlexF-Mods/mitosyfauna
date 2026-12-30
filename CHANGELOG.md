@@ -3,7 +3,10 @@
 ## [2.0.0] - Sin publicar
 ### Añadido
 - La Madremonte, que viene por quien tala sin sembrar, y el Silbón, que sigue a los viajeros con un silbido que engaña. Con modelo, voces, huellas, protección, reliquia y huevo propios.
-- Orquídea de la Madremonte y Fémur del Silbón.
+- La Candileja, que rueda por los caminos y se espanta a gritos, y el Hombre Caimán, que arrastra al agua y se contenta con pan. También con modelo, voces, huellas, protección, reliquia y huevo propios.
+- Orquídea de la Madremonte, Fémur del Silbón, Brasa de la Candileja y Frasco del Caimán.
+- 16 logros que dicen dónde está cada mito y cómo calmarlo.
+- Opciones `candilejaMaxHp`, `hombreCaimanMaxHp` y `enableCaimanDeathRoll`.
 - Opciones `madremonteMaxHp`, `silbonMaxHp`, `enableMadremonteDisorientation` y `logsToAngerMadremonte`.
 - Acechos: antes de aparecer, cada mito se anuncia con sonidos y huellas cada vez más cerca.
 - Una protección por leyenda: ofrenda al Mohán, animales domesticados contra la Patasola, velas encendidas contra la Llorona y sombrero contra el Sombrerón.
@@ -12,7 +15,8 @@
 - Voces propias para los mitos, con subtítulos. Ya no usan sonidos de ghast, zorro, ahogado, esqueleto ni bruja.
 - Opciones `hauntingChance` y `minutesBetweenHauntings`.
 ### Cambiado
-- Los mitos prueban varios sitios para aparecer, y así fallan menos en bosques cerrados.
+- Los mitos prueban varios sitios para aparecer, y así fallan menos en bosques cerrados. El Mohán y el Hombre Caimán también salen del agua.
+- Todos los mitos mueven los brazos al golpear.
 - Los mitos ya no se generan como un monstruo más: solo llegan por un acecho, la vela, un huevo o un comando.
 - El mod queda solo con los mitos y sus reliquias. La fauna pasa a `faunacriolla`; los pesos, comerciantes y prendas, a `comerciocriollo`; las frutas y el café, a `gastronomia`. Con esos mods instalados, los mundos existentes conservan todo.
 - Los mitos sueltan pesos solo si `comerciocriollo` está instalado.
@@ -20,6 +24,7 @@
 - El Sombrerón ya no usa sonidos ni partículas de Enderman.
 - `chiguiroAuraRadius`, `pesosPerEmerald` y `enableGastronomiaIntegration` se mudaron con su contenido. Sus valores se conservan en este archivo para que los otros mods los lean.
 ### Corregido
+- La Garra de la Patasola no daba el salto a quien la usaba.
 - Un mito golpeado ya no huye a mitad de la pelea cuando lo muerde el perro del jugador.
 - El sombrero del Sombrerón se ve como un sombrero con ala; antes tapaba la cara de quien lo llevaba.
 - Tablas de botín en el formato de 26.3: cantidades y probabilidades se ignoraban en silencio.

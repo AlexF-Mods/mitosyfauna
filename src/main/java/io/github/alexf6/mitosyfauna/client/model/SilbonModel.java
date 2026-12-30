@@ -213,6 +213,7 @@ public class SilbonModel extends EntityModel<FolkRenderState> {
         this.leftArm.xRot += state.angry ? -1.3F + breath * 0.12F : swing * 0.4F;
         // Abierto hacia fuera, para no taparse la cara al alzar el hueso
         this.leftArm.zRot += state.angry ? 0.65F : 0.0F;
+        this.leftArm.xRot += state.strike() * 1.7F;
         this.leftForearm.xRot += state.angry ? -0.4F : breath * 0.04F;
     }
 }

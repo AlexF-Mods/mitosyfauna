@@ -1,0 +1,43 @@
+{
+  "parent": "mitosyfauna:root",
+  "display": {
+    "icon": {
+      "id": "mitosyfauna:mohan_amulet"
+    },
+    "title": {
+      "translate": "advancements.mitosyfauna.defeat_any.title"
+    },
+    "description": {
+      "translate": "advancements.mitosyfauna.defeat_any.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "defeated": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": [
+              "mitosyfauna:mohan",
+              "mitosyfauna:patasola",
+              "mitosyfauna:llorona",
+              "mitosyfauna:sombreron",
+              "mitosyfauna:madremonte",
+              "mitosyfauna:silbon",
+              "mitosyfauna:candileja",
+              "mitosyfauna:hombre_caiman"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "defeated"
+    ]
+  ]
+}

@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 class ResourcesTest {
 
     private static final String ID = "mitosyfauna";
-    private static final List<String> MYTHS = List.of("mohan", "patasola", "llorona", "sombreron", "madremonte", "silbon");
+    private static final List<String> MYTHS = List.of("mohan", "patasola", "llorona", "sombreron", "madremonte", "silbon", "candileja", "hombre_caiman");
     private static final Path ROOT = Path.of("src/main/resources");
     private static final Path ASSETS = ROOT.resolve("assets/" + ID);
     private static final Pattern REFERENCE = Pattern.compile("\"" + ID + ":((?:block|item)/[a-z0-9_/]+)\"");
@@ -108,6 +108,29 @@ class ResourcesTest {
     void everyBlockDropsSomething() throws IOException {
         for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {
             assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/loot_table/blocks/" + file.getFileName())), file.toString());
+        }
+    }
+
+    @Test
+    void everyAdvancementHasTextsAndAnExistingParent() throws IOException {
+        Path folder = ROOT.resolve("data/" + ID + "/advancement");
+        Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
+        for (Path file : jsonFiles(folder)) {
+            String name = file.getFileName().toString().replace(".json", "");
+            assertTrue(texts.contains("advancements." + ID + "." + name + ".title"), name);
+            assertTrue(texts.contains("advancements." + ID + "." + name + ".description"), name);
+            JsonObject advancement = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            if (advancement.has("parent")) {
+                String parent = advancement.get("parent").getAsString().replace(ID + ":", "");
+                assertTrue(Files.exists(folder.resolve(parent + ".json")), name);
+            }
+        }
+        for (String myth : MYTHS) {
+            assertTrue(Files.exists(folder.resolve("calm_" + myth + ".json")), myth);
+        }
+        for (String all : List.of("calm_all", "defeat_all")) {
+            JsonObject criteria = JsonParser.parseString(Files.readString(folder.resolve(all + ".json"))).getAsJsonObject().getAsJsonObject("criteria");
+            assertEquals(Set.copyOf(MYTHS), criteria.keySet(), all);
         }
     }
 

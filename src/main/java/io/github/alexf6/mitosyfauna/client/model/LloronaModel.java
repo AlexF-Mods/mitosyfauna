@@ -131,5 +131,7 @@ public class LloronaModel extends EntityModel<FolkRenderState> {
             this.rightArm.xRot += sway * 0.06F;
             this.leftArm.xRot -= sway * 0.06F;
         }
+        this.rightArm.xRot -= state.strike() * 0.9F;
+        this.leftArm.xRot -= state.strike() * 0.9F;
     }
 }
