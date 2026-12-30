@@ -43,6 +43,16 @@ class HauntingPlanTest {
     }
 
     @Test
+    void theWhistleSoundsCloserTheFartherHeIs() {
+        for (int beat = 1; beat <= HauntingPlan.OMENS; beat++) {
+            assertTrue(HauntingPlan.decoyDistance(HauntingPlan.distance(beat))
+                    > HauntingPlan.decoyDistance(HauntingPlan.distance(beat - 1)));
+        }
+        assertEquals(4.0, HauntingPlan.decoyDistance(500));
+        assertEquals(30.0, HauntingPlan.decoyDistance(0));
+    }
+
+    @Test
     void trailWalksTowardThePlayerAlternatingFeet() {
         // Rumbo 0 es el sur (+z): el mito viene del sur y camina hacia el norte.
         List<Print> prints = HauntingPlan.trail(10, 20, 0, 6, 3, 1, 0.3);

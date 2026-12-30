@@ -166,10 +166,7 @@ public class MohanEntity extends MythBossEntity {
     }
 
     private static boolean isProtectedItem(ItemStack stack) {
-        return stack.is(ModItems.MOHAN_AMULET)
-                || stack.is(ModItems.PATASOLA_CLAW)
-                || stack.is(ModItems.LLORONA_TEAR)
-                || stack.is(ModItems.SOMBRERON_HAT);
+        return stack.is(ModItems.RELICS);
     }
 
     @Override

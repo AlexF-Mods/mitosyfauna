@@ -12,6 +12,8 @@ public final class ModParticles {
     public static final SimpleParticleType PATASOLA_PRINT = register("patasola_print");
     public static final SimpleParticleType LLORONA_PRINT = register("llorona_print");
     public static final SimpleParticleType SOMBRERON_PRINT = register("sombreron_print");
+    public static final SimpleParticleType MADREMONTE_PRINT = register("madremonte_print");
+    public static final SimpleParticleType SILBON_PRINT = register("silbon_print");
     public static final SimpleParticleType ROAD_CANDLE = register("road_candle");
 
     private ModParticles() {

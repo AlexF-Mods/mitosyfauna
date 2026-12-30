@@ -19,6 +19,9 @@ public final class HauntingPlan {
     private static final double FAR = 30.0;
     private static final double NEAR = 12.0;
 
+    private static final double DECOY_NEAR = 4.0;
+    private static final double DECOY_FAR = 30.0;
+
     private static final long DAY = 24000L;
     private static final long NIGHT_START = 13000L;
     private static final long NIGHT_END = 23500L;
@@ -44,6 +47,15 @@ public final class HauntingPlan {
     public static double distance(int beat) {
         double progress = Math.max(0, Math.min(OMENS, beat)) / (double) OMENS;
         return FAR + (NEAR - FAR) * progress;
+    }
+
+    /**
+     * Dónde suena el silbido que engaña: al lado cuando el mito está lejos y lejos cuando está encima.
+     *
+     * @param real distancia verdadera al mito, en bloques
+     */
+    public static double decoyDistance(double real) {
+        return Math.max(DECOY_NEAR, Math.min(DECOY_FAR, DECOY_NEAR + FAR - real));
     }
 
     public static boolean arrives(int beat) {

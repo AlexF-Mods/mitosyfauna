@@ -11,14 +11,21 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.equipment.Equippable;
 
 import java.util.List;
@@ -28,6 +35,8 @@ import java.util.stream.Stream;
 /** Registro de las reliquias de los mitos y sus huevos generadores. */
 public final class ModItems {
 
+    /** Lo que el Mohán no se atreve a robar. */
+    public static final TagKey<Item> RELICS = TagKey.create(Registries.ITEM, MitosYFaunaMod.id("relics"));
 
     // Reliquias de los mitos nocturnos
     public static final Item MOHAN_AMULET = register("mohan_amulet",
@@ -36,6 +45,8 @@ public final class ModItems {
             p -> new FolkLoreItem(p.stacksTo(1), "item.mitosyfauna.patasola_claw.desc", ItemAbilities::usePatasolaClaw));
     public static final Item LLORONA_TEAR = register("llorona_tear",
             p -> new FolkLoreItem(p.stacksTo(1), "item.mitosyfauna.llorona_tear.desc", ItemAbilities::useLloronaTear));
+    public static final Item MADREMONTE_ORCHID = register("madremonte_orchid",
+            p -> new FolkLoreItem(p.stacksTo(1), "item.mitosyfauna.madremonte_orchid.desc", ItemAbilities::useMadremonteOrchid));
 
     // Para tratar con los mitos
     public static final Item TOBACCO = register("tobacco",
@@ -47,11 +58,25 @@ public final class ModItems {
     public static final Item SOMBRERON_HAT = registerEquippable(
             "sombreron_hat", EquipmentSlot.HEAD, 280);
 
+    // Reliquia de combate: 7 de daño y 1.2 golpes por segundo
+    public static final Item SILBON_FEMUR = register("silbon_femur",
+            p -> new BoneClubItem(p.durability(450).repairable(Items.BONE).enchantable(12)
+                    .component(DataComponents.WEAPON, new Weapon(1))
+                    .attributes(ItemAttributeModifiers.builder()
+                            .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 6.0,
+                                    AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                            .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.8,
+                                    AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                            .build()),
+                    "item.mitosyfauna.silbon_femur.desc"));
+
     // Huevos generadores
     public static final Item MOHAN_SPAWN_EGG = registerSpawnEgg("mohan_spawn_egg", ModEntities.MOHAN);
     public static final Item PATASOLA_SPAWN_EGG = registerSpawnEgg("patasola_spawn_egg", ModEntities.PATASOLA);
     public static final Item LLORONA_SPAWN_EGG = registerSpawnEgg("llorona_spawn_egg", ModEntities.LLORONA);
     public static final Item SOMBRERON_SPAWN_EGG = registerSpawnEgg("sombreron_spawn_egg", ModEntities.SOMBRERON);
+    public static final Item MADREMONTE_SPAWN_EGG = registerSpawnEgg("madremonte_spawn_egg", ModEntities.MADREMONTE);
+    public static final Item SILBON_SPAWN_EGG = registerSpawnEgg("silbon_spawn_egg", ModEntities.SILBON);
 
     public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
@@ -62,17 +87,21 @@ public final class ModItems {
             MOHAN_AMULET,
             PATASOLA_CLAW,
             LLORONA_TEAR,
+            MADREMONTE_ORCHID,
             TOBACCO,
             SOUL_CANDLE
     );
     private static final List<Item> GEAR_ITEMS = List.of(
-            SOMBRERON_HAT
+            SOMBRERON_HAT,
+            SILBON_FEMUR
     );
     private static final List<Item> SPAWN_EGG_ITEMS = List.of(
             MOHAN_SPAWN_EGG,
             PATASOLA_SPAWN_EGG,
             LLORONA_SPAWN_EGG,
-            SOMBRERON_SPAWN_EGG
+            SOMBRERON_SPAWN_EGG,
+            MADREMONTE_SPAWN_EGG,
+            SILBON_SPAWN_EGG
     );
     private static final List<Item> ALL_ITEMS = Stream.of(MATERIAL_ITEMS, GEAR_ITEMS, SPAWN_EGG_ITEMS)
             .flatMap(List::stream)

@@ -44,6 +44,21 @@ public final class ModEntities {
                     .clientTrackingRange(10)
     );
 
+    public static final EntityType<MadremonteEntity> MADREMONTE = register(
+            "madremonte",
+            EntityType.Builder.of(MadremonteEntity::new, MobCategory.MONSTER)
+                    // Más baja que su modelo: así cabe bajo las copas y las hojas la atraviesan
+                    .sized(0.95F, 1.95F)
+                    .clientTrackingRange(10)
+    );
+
+    public static final EntityType<SilbonEntity> SILBON = register(
+            "silbon",
+            EntityType.Builder.of(SilbonEntity::new, MobCategory.MONSTER)
+                    .sized(0.8F, 2.9F)
+                    .clientTrackingRange(10)
+    );
+
     // Chorro de agua del Mohán
     public static final EntityType<FolkProjectile> FOLK_PROJECTILE = register(
             "folk_projectile",
@@ -66,5 +81,7 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(PATASOLA, PatasolaEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(LLORONA, LloronaEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SOMBRERON, SombreronEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MADREMONTE, MadremonteEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SILBON, SilbonEntity.createAttributes());
     }
 }

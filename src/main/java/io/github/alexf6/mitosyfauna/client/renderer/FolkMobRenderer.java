@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.AABB;
 
 import java.util.function.BiConsumer;
 
@@ -44,6 +45,12 @@ public class FolkMobRenderer<T extends Mob, M extends EntityModel<FolkRenderStat
         state.angry = entity.isAggressive();
         state.holdingStolen = false;
         extraExtractor.accept(entity, state);
+    }
+
+    /** Los sombreros y brazos sobresalen de la caja de choque: sin este margen el mito desaparece al mirarlo de cerca. */
+    @Override
+    protected AABB getBoundingBoxForCulling(T entity, float partialTick) {
+        return super.getBoundingBoxForCulling(entity, partialTick).inflate(1.5);
     }
 
     @Override

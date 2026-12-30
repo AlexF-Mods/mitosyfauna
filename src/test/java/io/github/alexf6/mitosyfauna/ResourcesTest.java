@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 class ResourcesTest {
 
     private static final String ID = "mitosyfauna";
-    private static final List<String> MYTHS = List.of("mohan", "patasola", "llorona", "sombreron");
+    private static final List<String> MYTHS = List.of("mohan", "patasola", "llorona", "sombreron", "madremonte", "silbon");
     private static final Path ROOT = Path.of("src/main/resources");
     private static final Path ASSETS = ROOT.resolve("assets/" + ID);
     private static final Pattern REFERENCE = Pattern.compile("\"" + ID + ":((?:block|item)/[a-z0-9_/]+)\"");
@@ -77,6 +77,7 @@ class ResourcesTest {
         Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
         for (String myth : MYTHS) {
             assertTrue(Files.exists(ASSETS.resolve("particles/" + myth + "_print.json")), myth);
+            assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/loot_table/entities/" + myth + ".json")), myth);
             assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/tags/worldgen/biome/haunted_by/" + myth + ".json")), myth);
             assertTrue(texts.containsAll(List.of("haunting." + ID + "." + myth + ".omen", "haunting." + ID + "." + myth + ".warded")), myth);
         }

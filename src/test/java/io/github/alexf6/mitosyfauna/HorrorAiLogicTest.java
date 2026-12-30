@@ -4,6 +4,7 @@ import io.github.alexf6.mitosyfauna.logic.HorrorAiLogic;
 import io.github.alexf6.mitosyfauna.logic.HorrorAiLogic.Vec3d;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -55,5 +56,14 @@ class HorrorAiLogicTest {
         Vec3d ambush = HorrorAiLogic.computeTeleportBehindPosition(victim, lookingNorth, 3.0, 0.5);
 
         assertTrue(ambush.z() > victim.z(), "Debe aparecer detrás (+Z) cuando la víctima mira al norte (-Z)");
+    }
+
+    @Test
+    void woundedPreyTakesMoreDamage() {
+        assertEquals(0.0, HorrorAiLogic.woundedBonus(20, 20), 1e-9);
+        assertEquals(0.375, HorrorAiLogic.woundedBonus(10, 20), 1e-9);
+        assertEquals(0.75, HorrorAiLogic.woundedBonus(0, 20), 1e-9);
+        assertEquals(0.0, HorrorAiLogic.woundedBonus(30, 20), 1e-9);
+        assertEquals(0.0, HorrorAiLogic.woundedBonus(5, 0), 1e-9);
     }
 }

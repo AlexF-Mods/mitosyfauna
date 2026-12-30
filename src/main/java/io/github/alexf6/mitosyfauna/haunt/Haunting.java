@@ -22,29 +22,33 @@ import java.util.List;
 /** Un mito acercándose a un jugador: señales cada vez más próximas, siempre desde el mismo lado, y al final él. */
 final class Haunting {
 
+    /** Qué trajo al mito. Solo el que sale a rondar de noche se va con ella; al del tesoro además se le busca sitio bajo techo. */
+    enum Cause { NIGHT, TREASURE, FELLED_TREES }
+
     private static final float OMEN_VOLUME = 2.2F;
     /** Desnivel máximo entre el jugador y una huella o el sitio donde aparece el mito. */
     private static final int MAX_STEP = 8;
     private static final int PRINTS_PER_CANDLE = 5;
     private static final double ARRIVAL_SPREAD = 60.0;
+    private static final int OUTDOOR_TRIES = 10;
     private static final int INDOOR_TRIES = 60;
     private static final double INDOOR_NEAR = 3.0;
     private static final double INDOOR_FAR = 9.0;
 
     private final Myth myth;
     private final float bearing;
-    /** Lo despertó un tesoro: no espera a la noche y aparece dentro de su guarida. */
-    private final boolean guardian;
+    private final Cause cause;
     private int ticks;
 
-    Haunting(Myth myth, float bearing, boolean guardian) {
+    Haunting(Myth myth, float bearing, Cause cause) {
         this.myth = myth;
         this.bearing = bearing;
-        this.guardian = guardian;
+        this.cause = cause;
     }
 
-    boolean isGuardian() {
-        return guardian;
+    /** Si se rinde al amanecer. */
+    boolean needsNight() {
+        return cause == Cause.NIGHT;
     }
 
     /** Avanza un tick. Devuelve {@code false} cuando el acecho terminó. */
@@ -64,7 +68,7 @@ final class Haunting {
         if (HauntingPlan.arrives(beat)) {
             return !arrive(level, player) && !HauntingPlan.givesUp(beat);
         }
-        sound(level, player, myth.voice().omen(), HauntingPlan.distance(beat));
+        sound(level, player, myth.voice().omen(), myth.soundsFrom(HauntingPlan.distance(beat)));
         leaveTrail(level, player, beat);
         return true;
     }
@@ -109,7 +113,7 @@ final class Haunting {
     }
 
     private boolean arrive(ServerLevel level, ServerPlayer player) {
-        return guardian && arriveIndoors(level, player) || arriveOutdoors(level, player);
+        return cause == Cause.TREASURE && arriveIndoors(level, player) || arriveOutdoors(level, player);
     }
 
     /** Busca un hueco a la vista del jugador y a su misma altura: el pozo de la cueva, el cuarto de al lado. */
@@ -134,7 +138,17 @@ final class Haunting {
                 .getType() == HitResult.Type.MISS;
     }
 
+    /** Prueba varios sitios: en la selva muchos quedan tapados por hojas o troncos. */
     private boolean arriveOutdoors(ServerLevel level, ServerPlayer player) {
+        for (int i = 0; i < OUTDOOR_TRIES; i++) {
+            if (arriveFromBearing(level, player)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean arriveFromBearing(ServerLevel level, ServerPlayer player) {
         double angle = Math.toRadians(bearing + (player.getRandom().nextDouble() - 0.5) * ARRIVAL_SPREAD);
         double distance = HauntingPlan.distance(HauntingPlan.OMENS);
         Vec3 spot = ground(level, player, player.getX() - Math.sin(angle) * distance, player.getZ() + Math.cos(angle) * distance);

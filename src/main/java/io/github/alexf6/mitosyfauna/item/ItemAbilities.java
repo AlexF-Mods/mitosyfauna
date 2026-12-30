@@ -1,12 +1,14 @@
 package io.github.alexf6.mitosyfauna.item;
 
 import io.github.alexf6.mitosyfauna.haunt.Hauntings;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,12 +17,21 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 /**
  * Habilidades activas de los reliquias de los mitos, separadas del registro de ítems.
  */
 public final class ItemAbilities {
+
+    private static final int ORCHID_RANGE = 4;
+    private static final int ORCHID_HEIGHT = 1;
+    private static final int ORCHID_COOLDOWN = 1200;
 
     private ItemAbilities() {
     }
@@ -81,6 +92,48 @@ public final class ItemAbilities {
             player.getCooldowns().addCooldown(stack, 300);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Hace crecer una vez cada planta de los alrededores que admita harina de hueso. */
+    public static InteractionResult useMadremonteOrchid(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(stack)) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel serverLevel) {
+            BlockPos center = player.blockPosition();
+            // Se copian antes de crecer: un retoño puede volverse árbol en medio del recorrido
+            List<BlockPos> plants = BlockPos.betweenClosedStream(center.offset(-ORCHID_RANGE, -ORCHID_HEIGHT, -ORCHID_RANGE),
+                            center.offset(ORCHID_RANGE, ORCHID_HEIGHT, ORCHID_RANGE))
+                    .filter(pos -> canGrow(serverLevel, player, pos))
+                    .map(BlockPos::immutable)
+                    .toList();
+            if (plants.isEmpty()) {
+                return InteractionResult.FAIL;
+            }
+            for (BlockPos pos : plants) {
+                BlockState state = level.getBlockState(pos);
+                if (state.getBlock() instanceof BonemealableBlock plant
+                        && plant.isBonemealSuccess(level, level.getRandom(), pos, state, BonemealSource.INTERACTION)) {
+                    plant.performBonemeal(serverLevel, level.getRandom(), pos, state, BonemealSource.INTERACTION);
+                }
+                serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        4, 0.3, 0.3, 0.3, 0.0);
+            }
+            level.playSound(null, center, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 0.8F);
+            player.getCooldowns().addCooldown(stack, ORCHID_COOLDOWN);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Plantas que crecen, no el pasto, que llenaría todo de hierba y flores. */
+    private static boolean canGrow(ServerLevel level, Player player, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getBlock() instanceof BonemealableBlock plant
+                && plant.getType() == BonemealableBlock.Type.GROWER
+                && !state.is(BlockTags.REPLACEABLE)
+                && plant.isValidBonemealTarget(level, pos, state, BonemealSource.INTERACTION)
+                && player.mayInteract(level, pos);
     }
 
     /** Llama a uno de los mitos del lugar; solo se gasta si alguno responde. */

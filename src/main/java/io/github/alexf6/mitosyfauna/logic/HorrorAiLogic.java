@@ -7,6 +7,8 @@ package io.github.alexf6.mitosyfauna.logic;
  */
 public final class HorrorAiLogic {
 
+    private static final double MAX_WOUNDED_BONUS = 0.75;
+
     private HorrorAiLogic() {
     }
 
@@ -121,6 +123,13 @@ public final class HorrorAiLogic {
                 && !alreadyHoldingStolenItem
                 && !isProtectedRelic
                 && stealCooldownTicks <= 0;
+    }
+
+    /**
+     * Daño extra contra una presa herida, como fracción del golpe: 0 con la vida completa, hasta 0.75 al borde de morir.
+     */
+    public static double woundedBonus(double health, double maxHealth) {
+        return maxHealth > 0.0 ? MAX_WOUNDED_BONUS * (1.0 - clamp01(health / maxHealth)) : 0.0;
     }
 
     private static double clamp01(double value) {

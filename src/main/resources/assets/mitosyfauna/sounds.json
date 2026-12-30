@@ -154,5 +154,83 @@
     "sounds": [
       "mitosyfauna:entity/sombreron/leave"
     ]
+  },
+  "entity.madremonte.ambient": {
+    "subtitle": "subtitles.mitosyfauna.madremonte.ambient",
+    "sounds": [
+      "mitosyfauna:entity/madremonte/ambient1",
+      "mitosyfauna:entity/madremonte/ambient2"
+    ]
+  },
+  "entity.madremonte.omen": {
+    "subtitle": "subtitles.mitosyfauna.madremonte.omen",
+    "sounds": [
+      "mitosyfauna:entity/madremonte/omen1",
+      "mitosyfauna:entity/madremonte/omen2"
+    ]
+  },
+  "entity.madremonte.hurt": {
+    "subtitle": "subtitles.mitosyfauna.madremonte.hurt",
+    "sounds": [
+      "mitosyfauna:entity/madremonte/hurt1",
+      "mitosyfauna:entity/madremonte/hurt2"
+    ]
+  },
+  "entity.madremonte.special": {
+    "subtitle": "subtitles.mitosyfauna.madremonte.special",
+    "sounds": [
+      "mitosyfauna:entity/madremonte/special"
+    ]
+  },
+  "entity.madremonte.death": {
+    "subtitle": "subtitles.mitosyfauna.madremonte.death",
+    "sounds": [
+      "mitosyfauna:entity/madremonte/death"
+    ]
+  },
+  "entity.madremonte.leave": {
+    "subtitle": "subtitles.mitosyfauna.madremonte.leave",
+    "sounds": [
+      "mitosyfauna:entity/madremonte/leave"
+    ]
+  },
+  "entity.silbon.ambient": {
+    "subtitle": "subtitles.mitosyfauna.silbon.ambient",
+    "sounds": [
+      "mitosyfauna:entity/silbon/ambient1",
+      "mitosyfauna:entity/silbon/ambient2"
+    ]
+  },
+  "entity.silbon.omen": {
+    "subtitle": "subtitles.mitosyfauna.silbon.omen",
+    "sounds": [
+      "mitosyfauna:entity/silbon/omen1",
+      "mitosyfauna:entity/silbon/omen2"
+    ]
+  },
+  "entity.silbon.hurt": {
+    "subtitle": "subtitles.mitosyfauna.silbon.hurt",
+    "sounds": [
+      "mitosyfauna:entity/silbon/hurt1",
+      "mitosyfauna:entity/silbon/hurt2"
+    ]
+  },
+  "entity.silbon.special": {
+    "subtitle": "subtitles.mitosyfauna.silbon.special",
+    "sounds": [
+      "mitosyfauna:entity/silbon/special"
+    ]
+  },
+  "entity.silbon.death": {
+    "subtitle": "subtitles.mitosyfauna.silbon.death",
+    "sounds": [
+      "mitosyfauna:entity/silbon/death"
+    ]
+  },
+  "entity.silbon.leave": {
+    "subtitle": "subtitles.mitosyfauna.silbon.leave",
+    "sounds": [
+      "mitosyfauna:entity/silbon/leave"
+    ]
   }
 }

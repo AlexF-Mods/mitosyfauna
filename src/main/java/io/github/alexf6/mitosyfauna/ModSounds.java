@@ -16,6 +16,8 @@ public final class ModSounds {
     public static final Voice PATASOLA = voice("patasola");
     public static final Voice LLORONA = voice("llorona");
     public static final Voice SOMBRERON = voice("sombreron");
+    public static final Voice MADREMONTE = voice("madremonte");
+    public static final Voice SILBON = voice("silbon");
 
     private ModSounds() {
     }

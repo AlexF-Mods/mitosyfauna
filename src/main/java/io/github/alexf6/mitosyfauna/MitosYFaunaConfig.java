@@ -20,13 +20,17 @@ public record MitosYFaunaConfig(
         boolean enableHorrorDirectionalSounds,
         boolean enableMohanItemStealing,
         boolean enableSombreronMountSpooking,
+        boolean enableMadremonteDisorientation,
         double mohanMaxHp,
         double patasolaMaxHp,
         double lloronaMaxHp,
         double sombreronMaxHp,
+        double madremonteMaxHp,
+        double silbonMaxHp,
         double directionalSoundRadius,
         double hauntingChance,
-        double minutesBetweenHauntings
+        double minutesBetweenHauntings,
+        int logsToAngerMadremonte
 ) {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = MitosYFaunaMod.MOD_ID + ".json";
@@ -36,9 +40,12 @@ public record MitosYFaunaConfig(
         patasolaMaxHp = clamp(patasolaMaxHp, 20.0, 500.0);
         lloronaMaxHp = clamp(lloronaMaxHp, 20.0, 500.0);
         sombreronMaxHp = clamp(sombreronMaxHp, 20.0, 500.0);
+        madremonteMaxHp = clamp(madremonteMaxHp, 20.0, 500.0);
+        silbonMaxHp = clamp(silbonMaxHp, 20.0, 500.0);
         directionalSoundRadius = clamp(directionalSoundRadius, 4.0, 32.0);
         hauntingChance = clamp(hauntingChance, 0.0, 1.0);
         minutesBetweenHauntings = clamp(minutesBetweenHauntings, 1.0, 1440.0);
+        logsToAngerMadremonte = Math.max(0, Math.min(4096, logsToAngerMadremonte));
     }
 
     public static MitosYFaunaConfig defaults() {
@@ -47,13 +54,17 @@ public record MitosYFaunaConfig(
                 true,
                 true,
                 true,
+                true,
                 70.0,
                 60.0,
                 65.0,
                 80.0,
+                90.0,
+                70.0,
                 14.0,
                 0.1,
-                15.0
+                15.0,
+                48
         );
     }
 
@@ -129,13 +140,17 @@ public record MitosYFaunaConfig(
         Boolean enableHorrorDirectionalSounds;
         Boolean enableMohanItemStealing;
         Boolean enableSombreronMountSpooking;
+        Boolean enableMadremonteDisorientation;
         Double mohanMaxHp;
         Double patasolaMaxHp;
         Double lloronaMaxHp;
         Double sombreronMaxHp;
+        Double madremonteMaxHp;
+        Double silbonMaxHp;
         Double directionalSoundRadius;
         Double hauntingChance;
         Double minutesBetweenHauntings;
+        Integer logsToAngerMadremonte;
 
         MitosYFaunaConfig toConfig(MitosYFaunaConfig d) {
             return new MitosYFaunaConfig(
@@ -143,13 +158,17 @@ public record MitosYFaunaConfig(
                     enableHorrorDirectionalSounds != null ? enableHorrorDirectionalSounds : d.enableHorrorDirectionalSounds,
                     enableMohanItemStealing != null ? enableMohanItemStealing : d.enableMohanItemStealing,
                     enableSombreronMountSpooking != null ? enableSombreronMountSpooking : d.enableSombreronMountSpooking,
+                    enableMadremonteDisorientation != null ? enableMadremonteDisorientation : d.enableMadremonteDisorientation,
                     mohanMaxHp != null ? mohanMaxHp : d.mohanMaxHp,
                     patasolaMaxHp != null ? patasolaMaxHp : d.patasolaMaxHp,
                     lloronaMaxHp != null ? lloronaMaxHp : d.lloronaMaxHp,
                     sombreronMaxHp != null ? sombreronMaxHp : d.sombreronMaxHp,
+                    madremonteMaxHp != null ? madremonteMaxHp : d.madremonteMaxHp,
+                    silbonMaxHp != null ? silbonMaxHp : d.silbonMaxHp,
                     directionalSoundRadius != null ? directionalSoundRadius : d.directionalSoundRadius,
                     hauntingChance != null ? hauntingChance : d.hauntingChance,
-                    minutesBetweenHauntings != null ? minutesBetweenHauntings : d.minutesBetweenHauntings
+                    minutesBetweenHauntings != null ? minutesBetweenHauntings : d.minutesBetweenHauntings,
+                    logsToAngerMadremonte != null ? logsToAngerMadremonte : d.logsToAngerMadremonte
             );
         }
     }

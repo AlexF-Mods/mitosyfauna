@@ -1,8 +1,10 @@
 package io.github.alexf6.mitosyfauna.client;
 
 import io.github.alexf6.mitosyfauna.client.model.LloronaModel;
+import io.github.alexf6.mitosyfauna.client.model.MadremonteModel;
 import io.github.alexf6.mitosyfauna.client.model.MohanModel;
 import io.github.alexf6.mitosyfauna.client.model.PatasolaModel;
+import io.github.alexf6.mitosyfauna.client.model.SilbonModel;
 import io.github.alexf6.mitosyfauna.client.model.SombreronModel;
 import io.github.alexf6.mitosyfauna.client.renderer.FolkMobRenderer;
 import io.github.alexf6.mitosyfauna.client.renderer.WaterJetRenderer;
@@ -27,6 +29,8 @@ public class MitosYFaunaClient implements ClientModInitializer {
         ModelLayerRegistry.registerModelLayer(PatasolaModel.LAYER, PatasolaModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(LloronaModel.LAYER, LloronaModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(SombreronModel.LAYER, SombreronModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(MadremonteModel.LAYER, MadremonteModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(SilbonModel.LAYER, SilbonModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(WaterJetRenderer.LAYER, WaterJetRenderer::createLayer);
 
         ParticleProviderRegistry particles = ParticleProviderRegistry.getInstance();
@@ -48,6 +52,13 @@ public class MitosYFaunaClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SOMBRERON, ctx -> new FolkMobRenderer<>(
                 ctx, new SombreronModel(ctx.bakeLayer(SombreronModel.LAYER)), 0.6F, "sombreron",
                 (entity, state) -> state.angry = entity.isAngry()
+        ));
+
+        EntityRendererRegistry.register(ModEntities.MADREMONTE, ctx -> new FolkMobRenderer<>(
+                ctx, new MadremonteModel(ctx.bakeLayer(MadremonteModel.LAYER)), 0.8F, "madremonte", (entity, state) -> { }
+        ));
+        EntityRendererRegistry.register(ModEntities.SILBON, ctx -> new FolkMobRenderer<>(
+                ctx, new SilbonModel(ctx.bakeLayer(SilbonModel.LAYER)), 0.5F, "silbon", (entity, state) -> { }
         ));
 
         EntityRendererRegistry.register(ModEntities.FOLK_PROJECTILE, WaterJetRenderer::new);

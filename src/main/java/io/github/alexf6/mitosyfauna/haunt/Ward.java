@@ -5,11 +5,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -31,10 +33,15 @@ interface Ward {
     TagKey<Item> HATS = TagKey.create(Registries.ITEM, MitosYFaunaMod.id("sombreron_hats"));
     ResourceKey<LootTable> MOHAN_GIFT = ResourceKey.create(Registries.LOOT_TABLE, MitosYFaunaMod.id("gameplay/mohan_gift"));
 
+    TagKey<Item> SILBON_REPELLENTS = TagKey.create(Registries.ITEM, MitosYFaunaMod.id("silbon_repellents"));
+
     double OFFERING_RANGE = 12.0;
     double COMPANION_RANGE = 10.0;
     int CANDLE_RANGE = 5;
     int CANDLE_HEIGHT = 2;
+    int SAPLING_RANGE = 6;
+    int SAPLING_HEIGHT = 3;
+    int SAPLINGS_NEEDED = 3;
 
     boolean protects(ServerLevel level, Player player);
 
@@ -100,4 +107,22 @@ interface Ward {
 
     /** «Si te alcanzo, te lo pongo»: a quien ya lleva sombrero, el Sombrerón no tiene qué ponerle. */
     Ward HAT = (level, player) -> player.getItemBySlot(EquipmentSlot.HEAD).is(HATS);
+
+    /** La Madremonte perdona a quien siembra: tres retoños cerca del jugador. */
+    Ward SAPLINGS = (level, player) -> {
+        BlockPos center = player.blockPosition();
+        int planted = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(
+                center.offset(-SAPLING_RANGE, -SAPLING_HEIGHT, -SAPLING_RANGE),
+                center.offset(SAPLING_RANGE, SAPLING_HEIGHT, SAPLING_RANGE))) {
+            if (level.getBlockState(pos).is(BlockTags.SAPLINGS) && ++planted >= SAPLINGS_NEEDED) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    /** Los perros que lo mordieron y el ají con que lo castigaron: al Silbón lo espantan los dos. */
+    Ward DOG_OR_CHILI = (level, player) -> player.getInventory().contains(SILBON_REPELLENTS)
+            || !level.getEntitiesOfClass(Wolf.class, player.getBoundingBox().inflate(COMPANION_RANGE), Wolf::isTame).isEmpty();
 }

@@ -5,6 +5,7 @@ import io.github.alexf6.mitosyfauna.ModParticles;
 import io.github.alexf6.mitosyfauna.ModSounds;
 import io.github.alexf6.mitosyfauna.entity.ModEntities;
 import io.github.alexf6.mitosyfauna.entity.MythBossEntity;
+import io.github.alexf6.mitosyfauna.logic.HauntingPlan;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
@@ -31,7 +32,12 @@ public enum Myth {
     MOHAN(ModEntities.MOHAN, ModSounds.MOHAN, new Trail(ModParticles.MOHAN_PRINT, 0.9, 0.28), Ward.OFFERING),
     PATASOLA(ModEntities.PATASOLA, ModSounds.PATASOLA, new Trail(ModParticles.PATASOLA_PRINT, 1.5, 0.0), Ward.TAMED_COMPANION),
     LLORONA(ModEntities.LLORONA, ModSounds.LLORONA, new Trail(ModParticles.LLORONA_PRINT, 0.8, 0.16), Ward.LIT_CANDLE),
-    SOMBRERON(ModEntities.SOMBRERON, ModSounds.SOMBRERON, new Trail(ModParticles.SOMBRERON_PRINT, 0.7, 0.24), Ward.HAT);
+    SOMBRERON(ModEntities.SOMBRERON, ModSounds.SOMBRERON, new Trail(ModParticles.SOMBRERON_PRINT, 0.7, 0.24), Ward.HAT),
+    MADREMONTE(ModEntities.MADREMONTE, ModSounds.MADREMONTE, new Trail(ModParticles.MADREMONTE_PRINT, 1.0, 0.35), Ward.SAPLINGS, Lure.FELLED_TREES),
+    SILBON(ModEntities.SILBON, ModSounds.SILBON, new Trail(ModParticles.SILBON_PRINT, 1.2, 0.18), Ward.DOG_OR_CHILI, Lure.TRAVELLERS);
+
+    /** A quién busca por su cuenta. La vela de ánimas los llama a todos por igual. */
+    private enum Lure { ANYONE, TRAVELLERS, FELLED_TREES }
 
     /** Huella, bloques entre pisadas y separación de los pies. */
     public record Trail(SimpleParticleType print, double stride, double side) {
@@ -41,20 +47,40 @@ public enum Myth {
     private final ModSounds.Voice voice;
     private final Trail trail;
     private final Ward ward;
+    private final Lure lure;
     private final TagKey<Biome> biomes;
     private final ResourceKey<LootTable> treasure;
 
     Myth(EntityType<? extends MythBossEntity> entity, ModSounds.Voice voice, Trail trail, Ward ward) {
+        this(entity, voice, trail, ward, Lure.ANYONE);
+    }
+
+    Myth(EntityType<? extends MythBossEntity> entity, ModSounds.Voice voice, Trail trail, Ward ward, Lure lure) {
         this.entity = entity;
         this.voice = voice;
         this.trail = trail;
         this.ward = ward;
+        this.lure = lure;
         this.biomes = TagKey.create(Registries.BIOME, MitosYFaunaMod.id("haunted_by/" + key()));
         this.treasure = ResourceKey.create(Registries.LOOT_TABLE, MitosYFaunaMod.id("chests/" + key() + "_treasure"));
     }
 
     public static List<Myth> haunting(Holder<Biome> biome) {
-        return Arrays.stream(values()).filter(myth -> biome.is(myth.biomes)).toList();
+        return Arrays.stream(values()).filter(myth -> myth.haunts(biome)).toList();
+    }
+
+    boolean haunts(Holder<Biome> biome) {
+        return biome.is(biomes);
+    }
+
+    /** Si puede tocarle por azar a este jugador. Al que cobra árboles talados lo trae {@link ForestDebt}. */
+    boolean comesFor(boolean travelling) {
+        return lure == Lure.ANYONE || lure == Lure.TRAVELLERS && travelling;
+    }
+
+    /** A qué distancia se oye su señal cuando está a {@code real} bloques: el silbido del Silbón engaña. */
+    double soundsFrom(double real) {
+        return this == SILBON ? HauntingPlan.decoyDistance(real) : real;
     }
 
     /** Dueño de un cofre sin abrir, según su botín {@code chests/<mito>_treasure}. */
