@@ -1,5 +1,6 @@
 package io.github.alexf6.mitosyfauna.client.model;
 
+import io.github.alexf6.mitosyfauna.logic.IdleMotion;
 import io.github.alexf6.mitosyfauna.MitosYFaunaMod;
 import io.github.alexf6.mitosyfauna.client.renderer.FolkRenderState;
 import net.minecraft.client.model.EntityModel;
@@ -20,6 +21,12 @@ public class SombreronModel extends EntityModel<FolkRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(MitosYFaunaMod.id("sombreron"), "main");
 
+    private final ModelPart body;
+    private final ModelPart guitar;
+    private final ModelPart hat;
+    private final ModelPart rightMoustache;
+    private final ModelPart leftMoustache;
+    private final ModelPart lasso;
     private final ModelPart head;
     private final ModelPart jaw;
     private final ModelPart ponchoHem;
@@ -31,6 +38,12 @@ public class SombreronModel extends EntityModel<FolkRenderState> {
 
     public SombreronModel(ModelPart root) {
         super(root);
+        this.body = root.getChild("body");
+        this.guitar = root.getChild("body").getChild("guitar");
+        this.hat = root.getChild("head").getChild("hat");
+        this.rightMoustache = root.getChild("head").getChild("moustache").getChild("right_moustache_tip");
+        this.leftMoustache = root.getChild("head").getChild("moustache").getChild("left_moustache_tip");
+        this.lasso = root.getChild("left_arm").getChild("lasso");
         this.head = root.getChild("head");
         this.jaw = root.getChild("head").getChild("jaw");
         this.ponchoHem = root.getChild("body").getChild("poncho").getChild("poncho_hem");
@@ -174,5 +187,24 @@ public class SombreronModel extends EntityModel<FolkRenderState> {
         this.lantern.xRot -= raise - swing * 0.3F;
         this.lantern.zRot += breath * 0.08F;
         this.jaw.xRot += state.angry ? 0.35F + breath * 0.08F : 0.0F;
+        swagger(state, swing, breath);
+    }
+
+    /** Andar chulesco: el cuerpo se mece, la guitarra y el lazo cuelgan y, parado, saluda con el sombrero. */
+    private void swagger(FolkRenderState state, float swing, float breath) {
+        float speed = Math.min(1.0F, state.walkAnimationSpeed);
+        float bob = Mth.cos(state.walkAnimationPos * 1.6F) * 0.6F * speed + breath * 0.15F;
+        for (ModelPart part : new ModelPart[] {body, head, rightArm, leftArm}) {
+            part.y -= bob;
+        }
+        this.body.yRot += swing * 0.12F;
+        this.guitar.zRot += Mth.cos(state.walkAnimationPos * 0.8F - 0.7F) * 0.1F * speed + breath * 0.02F;
+        this.lasso.zRot += swing * 0.15F + breath * 0.05F;
+        this.rightMoustache.zRot -= breath * 0.08F;
+        this.leftMoustache.zRot += breath * 0.08F;
+
+        float greet = state.angry ? 0.0F : IdleMotion.window(state.idleTicks, 300.0F, 60.0F, 14.0F) * (1.0F - speed);
+        this.head.xRot += greet * 0.3F;
+        this.hat.xRot += greet * 0.2F;
     }
 }

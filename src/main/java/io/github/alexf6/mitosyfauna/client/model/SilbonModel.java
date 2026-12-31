@@ -1,5 +1,6 @@
 package io.github.alexf6.mitosyfauna.client.model;
 
+import io.github.alexf6.mitosyfauna.logic.IdleMotion;
 import io.github.alexf6.mitosyfauna.MitosYFaunaMod;
 import io.github.alexf6.mitosyfauna.client.renderer.FolkRenderState;
 import net.minecraft.client.model.EntityModel;
@@ -20,6 +21,11 @@ public class SilbonModel extends EntityModel<FolkRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(MitosYFaunaMod.id("silbon"), "main");
 
+    private final ModelPart hips;
+    private final ModelPart chest;
+    private final ModelPart rightHair;
+    private final ModelPart leftHair;
+    private final ModelPart rightForearm;
     private final ModelPart head;
     private final ModelPart sack;
     private final ModelPart rightLeg;
@@ -32,6 +38,11 @@ public class SilbonModel extends EntityModel<FolkRenderState> {
 
     public SilbonModel(ModelPart root) {
         super(root);
+        this.hips = root.getChild("hips");
+        this.chest = root.getChild("hips").getChild("body").getChild("chest");
+        this.rightHair = root.getChild("head").getChild("hair_right");
+        this.leftHair = root.getChild("head").getChild("hair_left");
+        this.rightForearm = root.getChild("right_arm").getChild("right_forearm");
         this.head = root.getChild("head");
         this.sack = root.getChild("hips").getChild("body").getChild("chest").getChild("sack");
         this.rightLeg = root.getChild("right_leg");
@@ -215,5 +226,25 @@ public class SilbonModel extends EntityModel<FolkRenderState> {
         this.leftArm.zRot += state.angry ? 0.65F : 0.0F;
         this.leftArm.xRot += state.strike() * 1.7F;
         this.leftForearm.xRot += state.angry ? -0.4F : breath * 0.04F;
+        dangle(state, swing, breath);
+    }
+
+    /** Alto y descoyuntado: el tronco cabecea a cada zancada y el pelo y el brazo suelto van detrás. */
+    private void dangle(FolkRenderState state, float swing, float breath) {
+        float speed = Math.min(1.0F, state.walkAnimationSpeed);
+        float bob = Mth.cos(state.walkAnimationPos * 0.9F) * 0.8F * speed + breath * 0.3F;
+        for (ModelPart part : new ModelPart[] {hips, head, rightArm, leftArm}) {
+            part.y += bob;
+        }
+        this.chest.xRot -= breath * 0.03F;
+        this.chest.yRot += swing * 0.08F;
+        float late = Mth.cos(state.walkAnimationPos * 0.45F - 0.9F) * speed;
+        this.rightForearm.xRot -= Math.max(0.0F, late) * 0.4F + breath * 0.05F;
+        this.rightHair.zRot += late * 0.12F + breath * 0.04F;
+        this.leftHair.zRot += late * 0.12F + breath * 0.04F;
+
+        // Ladea la cabeza a tirones, como si escuchara los pasos del viajero
+        float listen = IdleMotion.window(state.idleTicks, 230.0F, 60.0F, 5.0F) * (1.0F - speed);
+        this.head.zRot -= listen * (0.4F + Mth.sin(state.ageInTicks * 0.9F) * 0.03F);
     }
 }

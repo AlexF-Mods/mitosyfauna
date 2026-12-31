@@ -1,5 +1,6 @@
 package io.github.alexf6.mitosyfauna.client.renderer;
 
+import io.github.alexf6.mitosyfauna.logic.IdleMotion;
 import io.github.alexf6.mitosyfauna.MitosYFaunaMod;
 import io.github.alexf6.mitosyfauna.entity.MythBossEntity;
 import net.minecraft.client.model.EntityModel;
@@ -42,6 +43,7 @@ public class FolkMobRenderer<T extends MythBossEntity, M extends EntityModel<Fol
     @Override
     public void extractRenderState(T entity, FolkRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
+        state.idleTicks = IdleMotion.desync(state.ageInTicks, entity.getId());
         state.angry = entity.isAggressive();
         state.holdingStolen = false;
         state.swing = entity.getSwingAnimation(partialTick);

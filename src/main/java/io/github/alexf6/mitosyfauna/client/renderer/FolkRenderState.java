@@ -7,6 +7,8 @@ import net.minecraft.util.Mth;
  * Estado de renderizado compartido para los mobs del mod con propiedades semánticas explícitas.
  */
 public class FolkRenderState extends LivingEntityRenderState {
+    /** Edad en ticks, desfasada en cada personaje, para los gestos de reposo. */
+    public float idleTicks;
     public boolean angry = false;
     public boolean holdingStolen = false;
     /** Avance del golpe normal, de 0 a 1. */

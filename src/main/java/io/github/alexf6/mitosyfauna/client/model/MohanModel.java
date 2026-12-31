@@ -1,5 +1,6 @@
 package io.github.alexf6.mitosyfauna.client.model;
 
+import io.github.alexf6.mitosyfauna.logic.IdleMotion;
 import io.github.alexf6.mitosyfauna.MitosYFaunaMod;
 import io.github.alexf6.mitosyfauna.client.renderer.FolkRenderState;
 import net.minecraft.client.model.EntityModel;
@@ -20,6 +21,12 @@ public class MohanModel extends EntityModel<FolkRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(MitosYFaunaMod.id("mohan"), "main");
 
+    private final ModelPart body;
+    private final ModelPart chest;
+    private final ModelPart fern;
+    private final ModelPart rightForearm;
+    private final ModelPart leftForearm;
+    private final ModelPart hair;
     private final ModelPart head;
     private final ModelPart beard;
     private final ModelPart rightArm;
@@ -30,6 +37,12 @@ public class MohanModel extends EntityModel<FolkRenderState> {
 
     public MohanModel(ModelPart root) {
         super(root);
+        this.body = root.getChild("body");
+        this.chest = body.getChild("chest");
+        this.fern = chest.getChild("boulder").getChild("fern");
+        this.rightForearm = root.getChild("right_arm").getChild("right_forearm");
+        this.leftForearm = root.getChild("left_arm").getChild("left_forearm");
+        this.hair = root.getChild("head").getChild("hair");
         this.head = root.getChild("head");
         this.beard = root.getChild("head").getChild("beard");
         this.rightArm = root.getChild("right_arm");
@@ -163,7 +176,30 @@ public class MohanModel extends EntityModel<FolkRenderState> {
         this.rightArm.xRot -= swing * 0.6F - breath * 0.03F;
         this.leftArm.xRot += state.holdingStolen ? -0.7F : swing * 0.6F + breath * 0.03F;
         this.rightArm.xRot -= state.strike() * 1.5F;
-        this.beard.xRot += breath * 0.05F;
+        this.beard.xRot += breath * 0.05F + Math.abs(swing) * 0.1F;
+        this.hair.xRot += Math.abs(swing) * 0.12F - breath * 0.03F;
+        this.fern.xRot += Mth.sin(state.idleTicks * 0.09F) * 0.08F + swing * 0.1F;
+        lumber(state, swing, breath);
         this.stolenBundle.visible = state.holdingStolen;
+    }
+
+    /** Pisa como una piedra que anda: el tronco se hunde en cada paso y los antebrazos llegan tarde. */
+    private void lumber(FolkRenderState state, float swing, float breath) {
+        float speed = Math.min(1.0F, state.walkAnimationSpeed);
+        float drop = (1.0F - Mth.cos(state.walkAnimationPos)) * 0.6F * speed - breath * 0.25F;
+        for (ModelPart part : new ModelPart[] {body, head, rightArm, leftArm}) {
+            part.y += drop;
+        }
+        this.body.zRot += swing * 0.05F;
+        this.head.zRot -= swing * 0.06F;
+        this.chest.xRot += breath * 0.025F + state.strike() * 0.2F;
+
+        float late = Mth.cos(state.walkAnimationPos * 0.5F - 0.8F) * state.walkAnimationSpeed;
+        this.rightForearm.xRot -= Math.max(0.0F, late) * 0.45F;
+        this.leftForearm.xRot -= Math.max(0.0F, -late) * 0.45F;
+
+        // Cada cierto rato husmea el aire
+        float sniff = IdleMotion.window(state.idleTicks, 280.0F, 70.0F, 16.0F) * (1.0F - speed);
+        this.head.xRot -= sniff * (0.25F + Mth.sin(state.ageInTicks * 0.8F) * 0.04F);
     }
 }

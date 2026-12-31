@@ -1,5 +1,6 @@
 package io.github.alexf6.mitosyfauna.client.model;
 
+import io.github.alexf6.mitosyfauna.logic.IdleMotion;
 import io.github.alexf6.mitosyfauna.MitosYFaunaMod;
 import io.github.alexf6.mitosyfauna.client.renderer.FolkRenderState;
 import net.minecraft.client.model.EntityModel;
@@ -19,6 +20,8 @@ public class LloronaModel extends EntityModel<FolkRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(MitosYFaunaMod.id("llorona"), "main");
 
+    private final ModelPart rightLock;
+    private final ModelPart leftLock;
     private final ModelPart head;
     private final ModelPart hairBack;
     private final ModelPart rightArm;
@@ -30,6 +33,8 @@ public class LloronaModel extends EntityModel<FolkRenderState> {
 
     public LloronaModel(ModelPart root) {
         super(root);
+        this.rightLock = root.getChild("head").getChild("hair").getChild("lock_right");
+        this.leftLock = root.getChild("head").getChild("hair").getChild("lock_left");
         this.head = root.getChild("head");
         this.hairBack = root.getChild("head").getChild("hair").getChild("hair_back");
         this.rightArm = root.getChild("right_arm");
@@ -133,5 +138,25 @@ public class LloronaModel extends EntityModel<FolkRenderState> {
         }
         this.rightArm.xRot -= state.strike() * 0.9F;
         this.leftArm.xRot -= state.strike() * 0.9F;
+        haunt(state, sway, drift);
+    }
+
+    /** Flota sin pisar el suelo y, mientras no ataca, los sollozos le sacuden la cabeza y los brazos. */
+    private void haunt(FolkRenderState state, float sway, float drift) {
+        this.root.y += drift * 1.2F - 1.2F;
+        this.body.zRot += sway * 0.03F;
+        this.head.zRot += drift * 0.05F;
+        this.rightLock.zRot += sway * 0.06F;
+        this.leftLock.zRot += sway * 0.06F;
+        this.rightLock.xRot += state.walkAnimationSpeed * 0.15F;
+        this.leftLock.xRot += state.walkAnimationSpeed * 0.15F;
+        if (state.angry) {
+            return;
+        }
+        float sob = IdleMotion.window(state.idleTicks, 140.0F, 60.0F, 12.0F);
+        float shudder = Mth.sin(state.ageInTicks * 1.3F) * sob;
+        this.head.xRot += sob * 0.25F + shudder * 0.05F;
+        this.rightArm.xRot -= sob * 0.15F + shudder * 0.03F;
+        this.leftArm.xRot -= sob * 0.15F + shudder * 0.03F;
     }
 }

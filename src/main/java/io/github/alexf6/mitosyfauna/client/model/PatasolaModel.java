@@ -1,5 +1,6 @@
 package io.github.alexf6.mitosyfauna.client.model;
 
+import io.github.alexf6.mitosyfauna.logic.IdleMotion;
 import io.github.alexf6.mitosyfauna.MitosYFaunaMod;
 import io.github.alexf6.mitosyfauna.client.renderer.FolkRenderState;
 import net.minecraft.client.model.EntityModel;
@@ -20,6 +21,15 @@ public class PatasolaModel extends EntityModel<FolkRenderState> {
 
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(MitosYFaunaMod.id("patasola"), "main");
 
+    private static final float HOP_RATE = 0.9F;
+    private static final float HOP_HEIGHT = 4.0F;
+
+    private final ModelPart foot;
+    private final ModelPart leaves;
+    private final ModelPart mane;
+    private final ModelPart maneBack;
+    private final ModelPart rightForearm;
+    private final ModelPart leftForearm;
     private final ModelPart head;
     private final ModelPart jaw;
     private final ModelPart body;
@@ -30,6 +40,12 @@ public class PatasolaModel extends EntityModel<FolkRenderState> {
 
     public PatasolaModel(ModelPart root) {
         super(root);
+        this.foot = root.getChild("single_leg").getChild("shin").getChild("foot");
+        this.leaves = root.getChild("body").getChild("leaves");
+        this.mane = root.getChild("head").getChild("mane");
+        this.maneBack = root.getChild("body").getChild("ribs").getChild("mane_back");
+        this.rightForearm = root.getChild("right_arm").getChild("right_forearm");
+        this.leftForearm = root.getChild("left_arm").getChild("left_forearm");
         this.head = root.getChild("head");
         this.jaw = root.getChild("head").getChild("jaw");
         this.body = root.getChild("body");
@@ -167,10 +183,9 @@ public class PatasolaModel extends EntityModel<FolkRenderState> {
         this.head.xRot += state.xRot * Mth.DEG_TO_RAD;
         this.head.yRot += state.yRot * Mth.DEG_TO_RAD;
 
-        float hop = Mth.sin(state.walkAnimationPos * 0.9F) * state.walkAnimationSpeed;
+        float hop = Mth.sin(state.walkAnimationPos * HOP_RATE) * state.walkAnimationSpeed;
         float breath = Mth.sin(state.ageInTicks * 0.1F);
-        this.singleLeg.xRot += hop * 0.45F;
-        this.shin.xRot -= hop * 0.35F;
+        leap(state);
         this.body.xRot += breath * 0.02F;
         float reach = state.angry ? -0.9F : 0.0F;
         this.rightArm.xRot += reach + hop * 0.5F + breath * 0.04F;
@@ -178,5 +193,31 @@ public class PatasolaModel extends EntityModel<FolkRenderState> {
         this.rightArm.xRot += state.strike() * 1.1F;
         this.leftArm.xRot += state.strike() * 0.8F;
         this.jaw.xRot += state.angry ? 0.35F + breath * 0.1F : breath * 0.04F;
+    }
+
+    /** Avanza a saltos sobre su única pierna: la encoge en el aire y la melena y las hojas caen después. */
+    private void leap(FolkRenderState state) {
+        float speed = Math.min(1.0F, state.walkAnimationSpeed);
+        float wave = Mth.sin(state.walkAnimationPos * HOP_RATE);
+        float air = Math.max(0.0F, wave) * speed;
+        float crouch = Math.max(0.0F, -wave) * speed;
+        this.root.y -= air * HOP_HEIGHT;
+        this.singleLeg.xRot -= air * 0.35F;
+        this.shin.xRot += air * 0.65F;
+        this.foot.xRot += air * 0.35F;
+        this.body.xRot += crouch * 0.12F;
+        this.head.y += crouch;
+        this.head.z -= crouch;
+
+        float late = Mth.sin(state.walkAnimationPos * HOP_RATE - 0.9F) * speed;
+        this.mane.xRot -= late * 0.18F;
+        this.maneBack.xRot += late * 0.22F;
+        this.leaves.xRot += late * 0.3F + Mth.sin(state.idleTicks * 0.07F) * 0.04F;
+        this.rightForearm.xRot -= Math.max(0.0F, late) * 0.4F;
+        this.leftForearm.xRot -= Math.max(0.0F, late) * 0.4F;
+
+        // Tuerce el cuello de golpe, como quien oye algo
+        float twist = IdleMotion.window(state.idleTicks, 210.0F, 36.0F, 4.0F) * (1.0F - speed);
+        this.head.zRot += twist * 0.5F;
     }
 }
